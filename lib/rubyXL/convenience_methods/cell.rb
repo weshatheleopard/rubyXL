@@ -1,6 +1,6 @@
 module RubyXL
   module CellConvenienceMethods
-    # Excel has a hard limit of 65'530 hyperlinks per Worksheet
+    # Excel has a hard limit of 65'530 hyperlinks per Worksheet. HYPERLINK formulas are not included in this limit.
     MAX_HYPERLINKS_PER_WORKSHEET = 65530
 
     def change_contents(data, formula_expression = nil)
@@ -259,7 +259,12 @@ module RubyXL
     def add_hyperlink(url, tooltip = nil)
       if worksheet.hyperlinks then
         if worksheet.hyperlinks.size >= MAX_HYPERLINKS_PER_WORKSHEET then
-          raise RuntimeError, "Maximum number of hyperlinks per worksheet (#{MAX_HYPERLINKS_PER_WORKSHEET}) reached"
+          # Do not create hyperlinks once the Excel limit is reached: the cell keeps its text. Return false.
+          unless @excel_hyperlink_limit_per_worksheet_warned
+            Rails.logger.warn("Excel hyperlink limit (65,530) reached in worksheet '#{worksheet.sheet_name}' at row #{row}, column #{column}. Further hyperlinks skipped.")
+            @excel_hyperlink_limit_per_worksheet_warned = true
+          end
+          return false
         end
       else
         worksheet.hyperlinks = RubyXL::Hyperlinks.new
