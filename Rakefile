@@ -14,21 +14,6 @@ if defined?(Psych::ClassLoader) && defined?(Psych::ClassLoader::ALLOWED_CLASSES)
   Psych::ClassLoader::ALLOWED_CLASSES << 'Gem::Specification'
 end
 
-#require 'juwelier'
-#Juwelier::Tasks.new do |gem|
-#  # gem is a Gem::Specification... see http://docs.rubygems.org/read/chapter/20 for more options
-#  gem.name = 'rubyXL'
-#  gem.homepage = 'http://github.com/gilt/rubyXL'
-#  gem.license = 'MIT'
-#  gem.summary = %q{rubyXL is a gem which allows the parsing, creation, and manipulation of Microsoft Excel (.xlsx/.xlsm) Documents}
-#  gem.description = %q{rubyXL is a gem which allows the parsing, creation, and manipulation of Microsoft Excel (.xlsx/.xlsm) Documents}
-#  gem.email = 'bhagwat.vivek@gmail.com'
-#  gem.authors = ['Vivek Bhagwat', 'Wesha']
-##  gem.required_ruby_version = '>2.1'
-  # dependencies defined in Gemfile
-#end
-#Juwelier::RubygemsDotOrgTasks.new
-
 require 'rake/testtask'
 Rake::TestTask.new(:test) do |test|
   test.libs << 'lib' << 'test'
@@ -43,10 +28,9 @@ task :default => :rspec
 
 require 'rdoc/task'
 Rake::RDocTask.new do |rdoc|
-  version = File.exist?('VERSION') ? File.read('VERSION') : ''
-
+  require_relative 'lib/rubyXL/version'
   rdoc.rdoc_dir = 'rdoc'
-  rdoc.title = "rubyXL #{version}"
+  rdoc.title = "rubyXL #{RubyXL::VERSION}"
   rdoc.rdoc_files.include('README*')
   rdoc.rdoc_files.include('lib/**/*.rb')
 end

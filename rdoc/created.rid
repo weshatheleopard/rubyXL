@@ -1,4 +1,4 @@
-Tue, 01 Dec 2026 05:57:33 +0000
+Tue, 01 Dec 2026 06:25:00 +0000
 README.rdoc	Tue, 13 Oct 2026 07:33:00 +0000
 lib/rubyXL.rb	Sun, 22 Nov 2026 20:48:54 +0000
 lib/rubyXL/convenience_methods.rb	Sun, 22 Nov 2026 20:48:18 +0000
@@ -43,4 +43,4 @@ lib/rubyXL/objects/theme.rb	Sun, 22 Nov 2026 20:28:04 +0000
 lib/rubyXL/objects/workbook.rb	Mon, 23 Nov 2026 01:13:54 +0000
 lib/rubyXL/objects/worksheet.rb	Sun, 22 Nov 2026 20:47:13 +0000
 lib/rubyXL/parser.rb	Sun, 22 Nov 2026 20:58:43 +0000
-lib/rubyXL/version.rb	Sun, 22 Nov 2026 21:19:16 +0000
+lib/rubyXL/version.rb	Tue, 01 Dec 2026 06:12:50 +0000
