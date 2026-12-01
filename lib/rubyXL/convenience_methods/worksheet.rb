@@ -724,14 +724,12 @@ module RubyXL
       end
 
       self.merged_cells ||= RubyXL::MergedCells.new
-
       new_merged_cell = RubyXL::Reference.new(row_from, row_to, col_from, col_to)
 
       colliding_cell = merged_cells.find { |mc| mc.ref.intersect?(new_merged_cell) ||
                                                   mc.ref.cover?(new_merged_cell) || new_merged_cell.cover?(mc.ref) }
 
       raise ArgumentError, "New merged cell (#{new_merged_cell}} intersects with existing merged cell (#{colliding_cell.ref})" if colliding_cell
-
 
       merged_cells << RubyXL::MergedCell.new(:ref => new_merged_cell)
 

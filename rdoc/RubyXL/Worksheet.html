@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>class RubyXL::Worksheet - rubyXL 3.4.41</title>
+<title>class RubyXL::Worksheet - rubyXL </title>
 
 
   <meta
@@ -24,7 +24,7 @@
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="class RubyXL::Worksheet - rubyXL 3.4.41">
+<meta property="og:title" content="class RubyXL::Worksheet - rubyXL ">
 
 
 
@@ -36,7 +36,7 @@
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="class RubyXL::Worksheet - rubyXL 3.4.41">
+<meta name="twitter:title" content="class RubyXL::Worksheet - rubyXL ">
 
 
 
@@ -308,7 +308,7 @@
 
 <header class="top-navbar">
   <a href="../index.html" class="navbar-brand">
-    rubyXL 3.4.41
+    rubyXL 
   </a>
 
   <div class="navbar-search" data-search-container>
@@ -721,7 +721,7 @@
 
 
           <div class="method-source-code" id="parse-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/worksheet.rb, line 740</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/worksheet.rb, line 742</span>
 <span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">parse</span>(<span class="ruby-identifier">param</span>)
   <span class="ruby-identifier">sheet_obj</span> = <span class="ruby-keyword">super</span>
   <span class="ruby-identifier">sheet_obj</span>.<span class="ruby-identifier">sheet_data</span>.<span class="ruby-identifier">rows</span>.<span class="ruby-identifier">each</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">r</span><span class="ruby-operator">|</span>
@@ -795,7 +795,7 @@
 
 
           <div class="method-source-code" id="5B-5D-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/worksheet.rb, line 765</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/worksheet.rb, line 767</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">[]</span>(<span class="ruby-identifier">row</span> = <span class="ruby-value">0</span>)
   <span class="ruby-identifier">sheet_data</span>[<span class="ruby-identifier">row</span>]
 <span class="ruby-keyword">end</span></pre>
@@ -844,7 +844,7 @@
 
 
           <div class="method-source-code" id="add_row-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/worksheet.rb, line 773</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/worksheet.rb, line 775</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">add_row</span>(<span class="ruby-identifier">row_index</span> = <span class="ruby-value">0</span>, <span class="ruby-identifier">params</span> = {})
   <span class="ruby-identifier">new_row</span> = <span class="ruby-constant">RubyXL</span><span class="ruby-operator">::</span><span class="ruby-constant">Row</span>.<span class="ruby-identifier">new</span>(<span class="ruby-identifier">params</span>)
   <span class="ruby-identifier">new_row</span>.<span class="ruby-identifier">worksheet</span> = <span class="ruby-keyword">self</span>
@@ -895,7 +895,7 @@
 
 
           <div class="method-source-code" id="before_write_xml-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/worksheet.rb, line 691</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/worksheet.rb, line 693</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">before_write_xml</span> <span class="ruby-comment"># This method may need to be moved higher in the hierarchy</span>
   <span class="ruby-identifier">first_nonempty_row</span> = <span class="ruby-keyword">nil</span>
   <span class="ruby-identifier">last_nonempty_row</span> = <span class="ruby-value">0</span>
@@ -985,7 +985,7 @@
 
 
           <div class="method-source-code" id="cell_at-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/worksheet.rb, line 758</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/worksheet.rb, line 760</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">cell_at</span>(<span class="ruby-identifier">ref</span>)
   <span class="ruby-identifier">reference</span> = <span class="ruby-constant">RubyXL</span><span class="ruby-operator">::</span><span class="ruby-constant">Reference</span>.<span class="ruby-identifier">new</span>(<span class="ruby-identifier">ref</span>)
   <span class="ruby-identifier">raise</span>(<span class="ruby-constant">ArgumentError</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">Invalid reference: </span><span class="ruby-string">#{</span><span class="ruby-identifier">ref</span><span class="ruby-string">}</span><span class="ruby-string">&quot;</span>) <span class="ruby-keyword">unless</span> <span class="ruby-identifier">reference</span>.<span class="ruby-identifier">valid?</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">reference</span>.<span class="ruby-identifier">single_cell?</span>
@@ -1036,7 +1036,7 @@
 
 
           <div class="method-source-code" id="each-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/worksheet.rb, line 769</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/worksheet.rb, line 771</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">each</span>
   <span class="ruby-identifier">sheet_data</span>.<span class="ruby-identifier">rows</span>.<span class="ruby-identifier">each</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">row</span><span class="ruby-operator">|</span> <span class="ruby-keyword">yield</span>(<span class="ruby-identifier">row</span>) }
 <span class="ruby-keyword">end</span></pre>
@@ -1085,7 +1085,7 @@
 
 
           <div class="method-source-code" id="get_col_xf-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/worksheet.rb, line 750</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/worksheet.rb, line 752</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">get_col_xf</span>(<span class="ruby-identifier">column_index</span>)
   <span class="ruby-identifier">workbook</span>.<span class="ruby-identifier">stylesheet</span>.<span class="ruby-identifier">cell_xfs</span>[<span class="ruby-identifier">get_col_style</span>(<span class="ruby-identifier">column_index</span>)]
 <span class="ruby-keyword">end</span></pre>
@@ -1134,7 +1134,7 @@
 
 
           <div class="method-source-code" id="get_row_xf-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/worksheet.rb, line 754</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/worksheet.rb, line 756</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">get_row_xf</span>(<span class="ruby-identifier">row</span>)
   <span class="ruby-identifier">workbook</span>.<span class="ruby-identifier">stylesheet</span>.<span class="ruby-identifier">cell_xfs</span>[<span class="ruby-identifier">get_row_style</span>(<span class="ruby-identifier">row</span>)]
 <span class="ruby-keyword">end</span></pre>
@@ -1183,7 +1183,7 @@
 
 
           <div class="method-source-code" id="related_objects-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/worksheet.rb, line 625</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/worksheet.rb, line 627</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">related_objects</span>
   <span class="ruby-identifier">comments</span> <span class="ruby-operator">+</span> <span class="ruby-identifier">printer_settings</span>
 <span class="ruby-keyword">end</span></pre>
@@ -1232,7 +1232,7 @@
 
 
           <div class="method-source-code" id="xlsx_path-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/worksheet.rb, line 736</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/worksheet.rb, line 738</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">xlsx_path</span>
   <span class="ruby-constant">ROOT</span>.<span class="ruby-identifier">join</span>(<span class="ruby-string">&#39;</span><span class="ruby-string">xl</span><span class="ruby-string">&#39;</span>, <span class="ruby-string">&#39;</span><span class="ruby-string">worksheets</span><span class="ruby-string">&#39;</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">sheet</span><span class="ruby-string">#{</span><span class="ruby-identifier">file_index</span><span class="ruby-string">}</span><span class="ruby-string">.xml</span><span class="ruby-string">&quot;</span>)
 <span class="ruby-keyword">end</span></pre>

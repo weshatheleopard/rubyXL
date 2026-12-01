@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>module RubyXL::WorksheetConvenienceMethods - rubyXL 3.4.41</title>
+<title>module RubyXL::WorksheetConvenienceMethods - rubyXL </title>
 
 
   <meta
@@ -24,7 +24,7 @@
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="module RubyXL::WorksheetConvenienceMethods - rubyXL 3.4.41">
+<meta property="og:title" content="module RubyXL::WorksheetConvenienceMethods - rubyXL ">
 
 
 
@@ -39,7 +39,7 @@
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="module RubyXL::WorksheetConvenienceMethods - rubyXL 3.4.41">
+<meta name="twitter:title" content="module RubyXL::WorksheetConvenienceMethods - rubyXL ">
 
 
 
@@ -314,7 +314,7 @@
 
 <header class="top-navbar">
   <a href="../index.html" class="navbar-brand">
-    rubyXL 3.4.41
+    rubyXL 
   </a>
 
   <div class="navbar-search" data-search-container>
@@ -734,7 +734,7 @@
 
 
           <div class="method-source-code" id="add_validation_list-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/convenience_methods/worksheet.rb, line 731</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/convenience_methods/worksheet.rb, line 739</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">add_validation_list</span>(<span class="ruby-identifier">ref</span>, <span class="ruby-identifier">list_arr</span>)
   <span class="ruby-comment"># &quot;Any double quote characters in the value should be escaped with another double quote.</span>
   <span class="ruby-comment"># If the value does not contain a comma, newline or double quote, then the String value should be returned unchanged.</span>
@@ -4451,8 +4451,16 @@
   <span class="ruby-keyword">end</span>
 
   <span class="ruby-keyword">self</span>.<span class="ruby-identifier">merged_cells</span> ||= <span class="ruby-constant">RubyXL</span><span class="ruby-operator">::</span><span class="ruby-constant">MergedCells</span>.<span class="ruby-identifier">new</span>
-  <span class="ruby-comment"># TODO: add validation to make sure ranges are not intersecting with existing ones</span>
-  <span class="ruby-identifier">merged_cells</span> <span class="ruby-operator">&lt;&lt;</span> <span class="ruby-constant">RubyXL</span><span class="ruby-operator">::</span><span class="ruby-constant">MergedCell</span>.<span class="ruby-identifier">new</span>(<span class="ruby-value">:</span><span class="ruby-value">ref</span> <span class="ruby-operator">=&gt;</span> <span class="ruby-constant">RubyXL</span><span class="ruby-operator">::</span><span class="ruby-constant">Reference</span>.<span class="ruby-identifier">new</span>(<span class="ruby-identifier">row_from</span>, <span class="ruby-identifier">row_to</span>, <span class="ruby-identifier">col_from</span>, <span class="ruby-identifier">col_to</span>))
+  <span class="ruby-identifier">new_merged_cell</span> = <span class="ruby-constant">RubyXL</span><span class="ruby-operator">::</span><span class="ruby-constant">Reference</span>.<span class="ruby-identifier">new</span>(<span class="ruby-identifier">row_from</span>, <span class="ruby-identifier">row_to</span>, <span class="ruby-identifier">col_from</span>, <span class="ruby-identifier">col_to</span>)
+
+  <span class="ruby-identifier">colliding_cell</span> = <span class="ruby-identifier">merged_cells</span>.<span class="ruby-identifier">find</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">mc</span><span class="ruby-operator">|</span> <span class="ruby-identifier">mc</span>.<span class="ruby-identifier">ref</span>.<span class="ruby-identifier">intersect?</span>(<span class="ruby-identifier">new_merged_cell</span>) <span class="ruby-operator">||</span>
+                                              <span class="ruby-identifier">mc</span>.<span class="ruby-identifier">ref</span>.<span class="ruby-identifier">cover?</span>(<span class="ruby-identifier">new_merged_cell</span>) <span class="ruby-operator">||</span> <span class="ruby-identifier">new_merged_cell</span>.<span class="ruby-identifier">cover?</span>(<span class="ruby-identifier">mc</span>.<span class="ruby-identifier">ref</span>) }
+
+  <span class="ruby-identifier">raise</span> <span class="ruby-constant">ArgumentError</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">New merged cell (</span><span class="ruby-string">#{</span><span class="ruby-identifier">new_merged_cell</span><span class="ruby-string">}</span><span class="ruby-string">} intersects with existing merged cell (</span><span class="ruby-string">#{</span><span class="ruby-identifier">colliding_cell</span>.<span class="ruby-identifier">ref</span><span class="ruby-string">}</span><span class="ruby-string">)</span><span class="ruby-string">&quot;</span> <span class="ruby-keyword">if</span> <span class="ruby-identifier">colliding_cell</span>
+
+  <span class="ruby-identifier">merged_cells</span> <span class="ruby-operator">&lt;&lt;</span> <span class="ruby-constant">RubyXL</span><span class="ruby-operator">::</span><span class="ruby-constant">MergedCell</span>.<span class="ruby-identifier">new</span>(<span class="ruby-value">:</span><span class="ruby-value">ref</span> <span class="ruby-operator">=&gt;</span> <span class="ruby-identifier">new_merged_cell</span>)
+
+  <span class="ruby-comment"># TODO: copy the style from the top left cell of the ramge to the rest</span>
 <span class="ruby-keyword">end</span></pre>
           </div>
 

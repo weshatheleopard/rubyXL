@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>class RubyXL::ColumnRange - rubyXL 3.4.41</title>
+<title>class RubyXL::ColumnRange - rubyXL </title>
 
 
   <meta
@@ -24,7 +24,7 @@
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="class RubyXL::ColumnRange - rubyXL 3.4.41">
+<meta property="og:title" content="class RubyXL::ColumnRange - rubyXL ">
 
 
 
@@ -36,7 +36,7 @@
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="class RubyXL::ColumnRange - rubyXL 3.4.41">
+<meta name="twitter:title" content="class RubyXL::ColumnRange - rubyXL ">
 
 
 
@@ -308,7 +308,7 @@
 
 <header class="top-navbar">
   <a href="../index.html" class="navbar-brand">
-    rubyXL 3.4.41
+    rubyXL 
   </a>
 
   <div class="navbar-search" data-search-container>
@@ -578,7 +578,7 @@
 
 
           <div class="method-source-code" id="chars2raw-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/column_range.rb, line 34</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/column_range.rb, line 36</span>
 <span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">chars2raw</span>(<span class="ruby-identifier">width_in_chars</span>)
   ((<span class="ruby-identifier">width_in_chars</span> <span class="ruby-operator">+</span> (<span class="ruby-value">5.0</span> <span class="ruby-operator">/</span> <span class="ruby-constant">RubyXL</span><span class="ruby-operator">::</span><span class="ruby-constant">Font</span><span class="ruby-operator">::</span><span class="ruby-constant">MAX_DIGIT_WIDTH</span>)) <span class="ruby-operator">*</span> <span class="ruby-value">256</span>).<span class="ruby-identifier">to_i</span> <span class="ruby-operator">/</span> <span class="ruby-value">256.0</span>
 <span class="ruby-keyword">end</span></pre>
@@ -641,7 +641,7 @@
 
 
           <div class="method-source-code" id="delete_column-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/column_range.rb, line 18</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/column_range.rb, line 20</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">delete_column</span>(<span class="ruby-identifier">col_index</span>)
   <span class="ruby-identifier">col</span> = <span class="ruby-identifier">col_index</span> <span class="ruby-operator">+</span> <span class="ruby-value">1</span>
   <span class="ruby-keyword">self</span>.<span class="ruby-identifier">min</span> -= <span class="ruby-value">1</span> <span class="ruby-keyword">if</span> <span class="ruby-identifier">min</span> &gt;= <span class="ruby-identifier">col</span>
@@ -692,7 +692,7 @@
 
 
           <div class="method-source-code" id="include-3F-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/column_range.rb, line 30</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/column_range.rb, line 32</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">include?</span>(<span class="ruby-identifier">col_index</span>)
   ((<span class="ruby-identifier">min</span> <span class="ruby-operator">-</span> <span class="ruby-value">1</span>)..(<span class="ruby-identifier">max</span> <span class="ruby-operator">-</span> <span class="ruby-value">1</span>)).<span class="ruby-identifier">include?</span>(<span class="ruby-identifier">col_index</span>)
 <span class="ruby-keyword">end</span></pre>
@@ -741,7 +741,7 @@
 
 
           <div class="method-source-code" id="insert_column-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/column_range.rb, line 24</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/column_range.rb, line 26</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">insert_column</span>(<span class="ruby-identifier">col_index</span>)
   <span class="ruby-identifier">col</span> = <span class="ruby-identifier">col_index</span> <span class="ruby-operator">+</span> <span class="ruby-value">1</span>
   <span class="ruby-keyword">self</span>.<span class="ruby-identifier">min</span> += <span class="ruby-value">1</span> <span class="ruby-keyword">if</span> <span class="ruby-identifier">min</span> &gt;= <span class="ruby-identifier">col</span>

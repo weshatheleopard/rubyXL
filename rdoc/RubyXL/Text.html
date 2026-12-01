@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>class RubyXL::Text - rubyXL 3.4.41</title>
+<title>class RubyXL::Text - rubyXL </title>
 
 
   <meta
@@ -24,7 +24,7 @@
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="class RubyXL::Text - rubyXL 3.4.41">
+<meta property="og:title" content="class RubyXL::Text - rubyXL ">
 
 
 
@@ -36,7 +36,7 @@
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="class RubyXL::Text - rubyXL 3.4.41">
+<meta name="twitter:title" content="class RubyXL::Text - rubyXL ">
 
 
 
@@ -308,7 +308,7 @@
 
 <header class="top-navbar">
   <a href="../index.html" class="navbar-brand">
-    rubyXL 3.4.41
+    rubyXL 
   </a>
 
   <div class="navbar-search" data-search-container>
@@ -584,7 +584,7 @@
 
 
           <div class="method-source-code" id="escape_bad_xml_chars-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/text.rb, line 29</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/text.rb, line 31</span>
 <span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">escape_bad_xml_chars</span>(<span class="ruby-identifier">str</span>)
   <span class="ruby-keyword">return</span> <span class="ruby-identifier">str</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">str</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">String</span>)
   <span class="ruby-identifier">str</span>.<span class="ruby-identifier">gsub</span>(<span class="ruby-constant">INVALID_XML10_CHARS</span>) { <span class="ruby-operator">|</span><span class="ruby-identifier">bad_char</span><span class="ruby-operator">|</span> <span class="ruby-identifier">format</span>(<span class="ruby-string">&#39;</span><span class="ruby-string">_x%04X_</span><span class="ruby-string">&#39;</span>, <span class="ruby-identifier">bad_char</span>.<span class="ruby-identifier">ord</span>) }
@@ -648,7 +648,7 @@
 
 
           <div class="method-source-code" id="before_write_xml-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/text.rb, line 19</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/text.rb, line 21</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">before_write_xml</span>
   <span class="ruby-identifier">preserve_whitespace</span>
   <span class="ruby-keyword">self</span>.<span class="ruby-identifier">value</span> = <span class="ruby-constant">RubyXL</span><span class="ruby-operator">::</span><span class="ruby-constant">Text</span><span class="ruby-operator">::</span><span class="ruby-identifier">escape_bad_xml_chars</span>(<span class="ruby-identifier">value</span>)
@@ -699,7 +699,7 @@
 
 
           <div class="method-source-code" id="to_s-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/text.rb, line 25</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/text.rb, line 27</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">to_s</span>
   <span class="ruby-identifier">value</span>.<span class="ruby-identifier">to_s</span>.<span class="ruby-identifier">gsub</span>(<span class="ruby-constant">ESCAPED_UNICODE</span>) { <span class="ruby-constant">Regexp</span>.<span class="ruby-identifier">last_match</span>(<span class="ruby-value">1</span>).<span class="ruby-identifier">hex</span>.<span class="ruby-identifier">chr</span>(::<span class="ruby-constant">Encoding</span><span class="ruby-operator">::</span><span class="ruby-constant">UTF_8</span>) }
 <span class="ruby-keyword">end</span></pre>
