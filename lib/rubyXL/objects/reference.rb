@@ -76,12 +76,22 @@ module RubyXL
 
     def cover?(other)
       return false unless other.is_a?(RubyXL::Reference)
-      return false unless @sheet_name == other.sheet_name
+      return false if @sheet_name != other.sheet_name
 
       (@first_row <= other.first_row) &&
         (@last_row >= other.last_row) &&
         (@first_col <= other.first_col) &&
         (@last_col >= other.last_col)
+    end
+
+    def intersect?(other)
+      return false unless other.is_a?(RubyXL::Reference)
+      return false if @sheet_name != other.sheet_name
+
+      (((@first_row <= other.first_row) && (@last_row >= other.first_row)) ||
+        ((@first_row <= other.last_row) && (@last_row >= other.last_row))) &&
+      (((@first_col <= other.first_col) && (@last_col >= other.first_col)) ||
+          ((@first_col <= other.last_col) && (@last_col >= other.last_col)))
     end
 
     def to_s

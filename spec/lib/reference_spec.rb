@@ -109,14 +109,48 @@ describe RubyXL::Reference do
 
   describe '#cover?' do
     it 'checks if other reference is covered' do
-      ref_0_0_10_10 = RubyXL::Reference.new(0, 10, 0, 10)
-      ref_2_2_5_5 = RubyXL::Reference.new(2, 5, 2, 5)
-      ref_5_5_15_15 = RubyXL::Reference.new(5, 15, 5, 15)
+      big_area = RubyXL::Reference.new('A1:M10')
+      smailler_area = RubyXL::Reference.new('E4:G6')
+      offset_area = RubyXL::Reference.new('C3:P12')
 
-      expect(ref_0_0_10_10.cover?(ref_0_0_10_10)).to be true
-      expect(ref_0_0_10_10.cover?(ref_2_2_5_5)).to be true
-      expect(ref_0_0_10_10.cover?(ref_5_5_15_15)).to be false
-      expect(ref_0_0_10_10.cover?(nil)).to be false
+      expect(big_area.cover?(big_area)).to be true
+      expect(big_area.cover?(smailler_area)).to be true
+      expect(big_area.cover?(offset_area)).to be false
+      expect(big_area.cover?(nil)).to be false
+      expect(offset_area.cover?(smailler_area)).to be true
+      expect(smailler_area.cover?(smailler_area)).to be true
+    end
+  end
+
+  describe 'intersect?' do
+    it 'checks if two references describe intersecting areas' do
+      main_area = RubyXL::Reference.new('E5:K10')
+
+      top_left_corner = RubyXL::Reference.new('C3:F6')
+      bottom_left_corner = RubyXL::Reference.new('C9:F11')
+      top_right_corner = RubyXL::Reference.new('I3:L6')
+      bottom_right_corner = RubyXL::Reference.new('I9:L11')
+      offset_area = RubyXL::Reference.new('G7:P15')
+
+      expect(top_left_corner.intersect?(main_area)).to be true
+      expect(bottom_left_corner.intersect?(main_area)).to be true
+      expect(top_right_corner.intersect?(main_area)).to be true
+      expect(bottom_right_corner.intersect?(main_area)).to be true
+      expect(offset_area.intersect?(main_area)).to be true
+    end
+
+    it 'checks if two references describe non-intersecting areas' do
+      main_area = RubyXL::Reference.new('E5:K10')
+
+      left_neighbor = RubyXL::Reference.new('A6:D9')
+      right_neighbor = RubyXL::Reference.new('L1:L40')
+      top_neighbor = RubyXL::Reference.new('A1:C10')
+      bottom_neighbor = RubyXL::Reference.new('C11:F20')
+
+      expect(left_neighbor.intersect?(main_area)).to be false
+      expect(right_neighbor.intersect?(main_area)).to be false
+      expect(top_neighbor.intersect?(main_area)).to be false
+      expect(bottom_neighbor.intersect?(main_area)).to be false
     end
   end
 end
