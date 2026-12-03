@@ -27,7 +27,7 @@ describe RubyXL::Text do
       string_with_invalid_chars = "VT - \v, BELL - \a, UNICODE BLOCK - [\u0001...\uFFFE]"
       t = RubyXL::Text.new(:value => string_with_invalid_chars.dup)
       xml = t.write_xml
-      expect(xml[%r{<t>[^<]+</t>}]).to eq("<t>VT - _x000B_, BELL - _x0007_, UNICODE BLOCK - [_x0001_..._xFFFE_]</t>")
+      expect(xml[%r{<t>[^<]+</t>}]).to eq('<t>VT - _x000B_, BELL - _x0007_, UNICODE BLOCK - [_x0001_..._xFFFE_]</t>')
       expect(t.to_s).to eq(string_with_invalid_chars)
     end
   end

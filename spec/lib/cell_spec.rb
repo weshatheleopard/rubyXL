@@ -713,7 +713,7 @@ describe RubyXL::Cell do
       string_with_invalid_chars = "VT - \v, BELL - \a, UNICODE BLOCK - [\u0001...\uFFFE]"
       cell = @worksheet.add_cell(14, 2, string_with_invalid_chars.dup)
       xml = cell.write_xml
-      expect(xml[%r{<v>[^<]+</v>}]).to eq("<v>VT - _x000B_, BELL - _x0007_, UNICODE BLOCK - [_x0001_..._xFFFE_]</v>")
+      expect(xml[%r{<v>[^<]+</v>}]).to eq('<v>VT - _x000B_, BELL - _x0007_, UNICODE BLOCK - [_x0001_..._xFFFE_]</v>')
       expect(cell.value.to_s).to eq(string_with_invalid_chars)
     end
   end

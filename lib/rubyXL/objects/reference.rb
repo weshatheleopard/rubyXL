@@ -47,12 +47,12 @@ module RubyXL
     end
 
     def row_range
-      warn "[DEPRECATION] `row_range` is deprecated. Please use `first_row` and `last_row` instead."
+      warn '[DEPRECATION] `row_range` is deprecated. Please use `first_row` and `last_row` instead.'
       @row_range ||= Range.new(@first_row, @last_row)
     end
 
     def col_range
-      warn "[DEPRECATION] `col_range` is deprecated. Please use `first_col` and `last_col` instead."
+      warn '[DEPRECATION] `col_range` is deprecated. Please use `first_col` and `last_col` instead.'
       @col_range ||= Range.new(@first_col, @last_col)
     end
 

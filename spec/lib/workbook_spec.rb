@@ -42,6 +42,11 @@ describe RubyXL::Workbook do
       @workbook.add_worksheet
       expect(@workbook['Sheet2']).not_to be_nil
       expect(@workbook['Sheet2'].sheet_name).to eq('Sheet2')
+
+      expect(@workbook['Sheet3']).to be_nil
+      @workbook.add_worksheet
+      expect(@workbook['Sheet3']).not_to be_nil
+      expect(@workbook['Sheet3'].sheet_name).to eq('Sheet3')
     end
   end
 

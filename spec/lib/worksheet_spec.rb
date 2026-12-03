@@ -1778,8 +1778,8 @@ describe RubyXL::Worksheet do
   describe 'merged cells' do
     it 'should throw an error when merged cells intersect' do
       expect {
-        subject.merge_cells("Z15:Z18")
-        subject.merge_cells("Z16:Z20")
+        subject.merge_cells('Z15:Z18')
+        subject.merge_cells('Z16:Z20')
       }.to raise_error(ArgumentError)
     end
   end
