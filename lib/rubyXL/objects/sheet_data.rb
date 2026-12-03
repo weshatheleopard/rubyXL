@@ -35,7 +35,7 @@ module RubyXL
 
   # http://www.datypic.com/sc/ooxml/e-ssml_c-2.html
   class Cell < OOXMLObject
-    NUMBER_REGEXP = /\A-?\d+((?:\.\d+)?(?:e[+-]?\d+)?)?\Z/i
+    NUMBER_REGEXP = (/\A-?\d+((?:\.\d+)?(?:e[+-]?\d+)?)?\Z/i).freeze
 
     define_attribute(:r,   :ref)
     define_attribute(:s,   :int,  :default => 0, :accessor => :style_index)

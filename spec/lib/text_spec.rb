@@ -55,5 +55,4 @@ describe RubyXL::RichText do
       expect(rt.to_s).to eq(str)
     end
   end
-
 end

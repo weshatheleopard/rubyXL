@@ -105,10 +105,11 @@ describe RubyXL::Parser do
     end
 
     it 'should parse an IO object correctly' do
-      io = File.open(@file)
-      expect(io).to be_instance_of(File)
-      f = RubyXL::Parser.parse_buffer(io)
-      expect(f).to be_instance_of(RubyXL::Workbook)
+      File.open(@file) do |io|
+        expect(io).to be_instance_of(File)
+        f = RubyXL::Parser.parse_buffer(io)
+        expect(f).to be_instance_of(RubyXL::Workbook)
+      end
     end
   end
 

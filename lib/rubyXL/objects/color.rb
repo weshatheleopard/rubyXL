@@ -6,7 +6,7 @@ require_relative 'simple_types'
 module RubyXL
   # http://www.datypic.com/sc/ooxml/e-ssml_color-4.html
   class Color < OOXMLObject
-    COLOR_REGEXP = /\A(?:[a-f0-9]{6}|[a-f0-9]{8})\Z/i
+    COLOR_REGEXP = (/\A(?:[a-f0-9]{6}|[a-f0-9]{8})\Z/i).freeze
 
     define_attribute(:auto,    :bool)
     define_attribute(:indexed, :uint)
