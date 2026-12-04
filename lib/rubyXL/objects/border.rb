@@ -13,7 +13,7 @@ module RubyXL
     end
 
     def get_rgb_color
-      color && color.rgb
+      color&.rgb
     end
   end
 
@@ -32,8 +32,7 @@ module RubyXL
     define_element_name 'border'
 
     def get_edge_style(direction)
-      edge = self.send(direction)
-      edge && edge.style
+      self.send(direction)&.style
     end
 
     def set_edge_style(direction, style, diagonals = nil)
@@ -52,7 +51,7 @@ module RubyXL
 
     def get_edge_color(direction)
       edge = self.send(direction)
-      edge && edge.get_rgb_color
+      edge&.get_rgb_color
     end
 
     def set_edge_color(direction, color)

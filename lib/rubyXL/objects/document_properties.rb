@@ -124,7 +124,7 @@ module RubyXL
     end
 
     def creator
-      dc_creator && dc_creator.value
+      dc_creator&.value
     end
 
     def creator=(v)
@@ -132,7 +132,7 @@ module RubyXL
     end
 
     def modifier
-      cp_last_modified_by && cp_last_modified_by.value
+      cp_last_modified_by&.value
     end
 
     def modifier=(v)
@@ -140,7 +140,7 @@ module RubyXL
     end
 
     def created_at
-      dcterms_created && dcterms_created.to_time
+      dcterms_created&.to_time
     end
 
     def created_at=(v)
@@ -148,7 +148,7 @@ module RubyXL
     end
 
     def modified_at
-      dcterms_modified && dcterms_modified.to_time
+      dcterms_modified&.to_time
     end
 
     def modified_at=(v)

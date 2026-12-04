@@ -135,7 +135,7 @@ module RubyXL
         break if col < 0
       end
 
-      "#{col_abs ? '$' : ''}#{col_ref}#{row_abs ? '$' : ''}#{row + 1}"
+      "#{'$' if col_abs}#{col_ref}#{'$' if row_abs}#{row + 1}"
     end
 
     # Converts Excel-style cell reference to +row+ and +col+ zero-based indices.
