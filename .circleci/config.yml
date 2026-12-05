@@ -68,4 +68,4 @@ workflows:
       - build:
           matrix:
             parameters:
-              ruby-version: ['3.3', '3.4', '4.0', '4.1']
+              ruby-version: ['3.3', '3.4', '4.0']
