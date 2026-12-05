@@ -66,7 +66,7 @@ Gem::Specification.new do |s|
   s.homepage = -'http://github.com/weshatheleopard/rubyXL'
   s.licenses = [-'MIT']
   s.rubygems_version = -'3.6.9'
-  s.required_ruby_version = -'>= 3.4.13' # Given ruby2shell vulnerability, this is a must now...
+  s.required_ruby_version = -'>= 3.3.14' # Given ruby2shell vulnerability, this is a must now...
   s.summary = -'rubyXL is a gem which allows the parsing, creation, and manipulation of Microsoft Excel (.xlsx/.xlsm) Documents'
 
   s.specification_version = 4
