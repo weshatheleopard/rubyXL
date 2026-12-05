@@ -219,7 +219,6 @@ module RubyXL
     end
   end
 
-
   module OOXMLObjectInstanceMethods
     attr_accessor :local_namespaces
 
@@ -448,7 +447,7 @@ module RubyXL
     # * +zip_file+ - <tt>.xslx</tt> file as <tt>Zip::File</tt> object
     # * +file_path+ - path to the subject file inside the <tt>.xslx</tt> zip archive
     def self.parse_file(zip_file, file_path)
-      entry = zip_file.find_entry(RubyXL::from_root(file_path))
+      entry = zip_file.find_entry(RubyXL.from_root(file_path))
       # Accomodate for Nokogiri Java implementation which is incapable of reading from a stream
       entry && (entry.get_input_stream { |f| parse(defined?(JRUBY_VERSION) ? f.read : f) })
     end
@@ -459,7 +458,7 @@ module RubyXL
     def add_to_zip(zip_stream)
       xml_string = write_xml
       return false if xml_string.empty?
-      zip_stream.put_next_entry(RubyXL::from_root(self.xlsx_path))
+      zip_stream.put_next_entry(RubyXL.from_root(self.xlsx_path))
       zip_stream.write(xml_string)
       true
     end

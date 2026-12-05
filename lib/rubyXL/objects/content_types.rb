@@ -36,7 +36,7 @@ module RubyXL
       root.rels_hash.each_pair { |klass, objects|
         objects.each { |obj|
           next unless klass.const_defined?(:CONTENT_TYPE)
-          ext = obj.xlsx_path.extname[1..-1]
+          ext = obj.xlsx_path.extname[1..]
           next if ext.nil?
           content_types_by_ext[ext] ||= []
           content_types_by_ext[ext] << klass::CONTENT_TYPE
@@ -63,7 +63,7 @@ module RubyXL
                              else next
                              end
 
-          ext = obj.xlsx_path.extname[1..-1]
+          ext = obj.xlsx_path.extname[1..]
           next if defaults.any? { |d| (d.extension == ext) && (d.content_type == obj_content_type) }
           overrides << RubyXL::ContentTypeOverride.new(:part_name    => obj.xlsx_path,
                                                        :content_type => obj_content_type)

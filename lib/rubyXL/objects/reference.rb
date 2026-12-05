@@ -29,7 +29,7 @@ module RubyXL
           match_data = str.match(/^('(?<sheet_name1>[^']+)'|(?<sheet_name2>[^']+))!/)
           if match_data then
             @sheet_name = match_data['sheet_name1'] || match_data['sheet_name2']
-            str = str[match_data[0].size..-1]
+            str = str[match_data[0].size..]
           end
 
           from, to = str.split(':')

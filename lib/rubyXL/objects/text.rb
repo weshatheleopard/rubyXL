@@ -20,7 +20,7 @@ module RubyXL
 
     def before_write_xml
       preserve_whitespace
-      self.value = RubyXL::Text::escape_bad_xml_chars(value)
+      self.value = RubyXL::Text.escape_bad_xml_chars(value)
       true
     end
 
