@@ -438,7 +438,10 @@ module RubyXL
     end
 
     def num_to_date(num)
-      return nil if num.nil?
+      case num
+      when String then num = Rational(num)
+      when NilClass then return nil
+      end
 
       # Bug-for-bug Excel compatibility (https://web.archive.org/web/20070403035139/http://support.microsoft.com/kb/214058)
       if num < MARCH_1_1900 then
@@ -446,7 +449,8 @@ module RubyXL
       end
 
       dateparts = num.divmod(1)
-      base_date + (dateparts[0] + ((dateparts[1] * 86400).round(6).quo(86400)))
+      # Excel supports time preicion down to milliseconds only.
+      base_date + (dateparts[0] + ((dateparts[1] * 86400).round(3).quo(86400)))
     end
 
     include Enumerable

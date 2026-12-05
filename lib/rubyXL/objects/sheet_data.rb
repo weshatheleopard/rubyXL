@@ -120,7 +120,7 @@ module RubyXL
       when RubyXL::DataType::ERROR         then nil
       else
         if is then is.to_s
-        elsif is_date? then workbook.num_to_date(r.to_f)
+        elsif is_date? then workbook.num_to_date(r)
         elsif r.is_a?(String) && (r =~ NUMBER_REGEXP) then # Numeric
           if Regexp.last_match(1) != '' then r.to_f
           else r.to_i

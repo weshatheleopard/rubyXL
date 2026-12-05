@@ -199,4 +199,13 @@ describe RubyXL::Workbook do
       expect(wb2.get_defined_name('TEST2')).to be_nil
     end
   end
+
+  describe '.num_to_date' do
+    it 'should properly convert known corner cases' do
+      expect(@workbook.num_to_date('44927.666666666664')).to eq(DateTime.new(2023, 1, 1, 16))
+      expect(@workbook.num_to_date('45000.1')).to eq(DateTime.new(2023, 3, 15, 2, 24))
+      expect(@workbook.num_to_date('25569.00001157407')).to eq(DateTime.new(1970, 1, 1, 0, 0, 1))
+    end
+
+  end
 end
