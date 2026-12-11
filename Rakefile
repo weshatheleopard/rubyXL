@@ -92,7 +92,9 @@ end
 desc 'Start IRB with all runtime dependencies loaded'
 task :console => :preload_library  do
   require 'irb'
+  require 'irb/completion'
   ::ARGV.pop # Do not allow IRB to grab Rake's parameter
+  IRB::StartupMessage.display rescue nil
   IRB.start
 end
 
