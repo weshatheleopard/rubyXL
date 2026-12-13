@@ -3,7 +3,7 @@ require_relative 'ooxml_object'
 module RubyXL
   class Reference
     ROW_MAX = 1024 * 1024
-    COL_MAX = 16393
+    COL_MAX = 16383
 
     attr_reader :first_row, :last_row, :first_col, :last_col
     attr_reader :row_from_absolute, :row_to_absolute, :col_from_absolute, :col_to_absolute
