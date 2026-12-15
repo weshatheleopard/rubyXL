@@ -702,6 +702,38 @@ describe RubyXL::Cell do
       expect(xml_str).to eq('<c r="CZ104" s="0" t="str"><is><t>Inline text</t></is></c>')
     end
 
+    it 'keeps the empty value of a string Cell holding an empty string' do
+      cell = @worksheet.add_cell(104, 104, '')
+      xml_str = cell.write_xml.split("\n").last
+      expect(xml_str).to eq('<c r="DA105" s="0" t="str"><v/></c>')
+    end
+
+    it 'keeps the empty value of a Cell changed to an empty string' do
+      cell = @worksheet.add_cell(105, 105, 'text')
+      cell.change_contents('')
+      xml_str = cell.write_xml.split("\n").last
+      expect(xml_str).to eq('<c r="DB106" s="0" t="str"><v/></c>')
+    end
+
+    it 'keeps the empty value of a parsed string Cell' do
+      cell = RubyXL::Cell.parse(Nokogiri::XML('<c r="A1" t="str"><v/></c>').root)
+      xml_str = cell.write_xml.split("\n").last
+      expect(xml_str).to eq('<c r="A1" t="str"><v/></c>')
+    end
+
+    it 'does not write a value for a Cell changed to nil' do
+      cell = @worksheet.add_cell(106, 106, 'text')
+      cell.change_contents(nil)
+      xml_str = cell.write_xml.split("\n").last
+      expect(xml_str).to eq('<c r="DC107" s="0" t="str"/>')
+    end
+
+    it 'reads an empty string back from a written workbook' do
+      @worksheet.add_cell(107, 107, '')
+      workbook = RubyXL::Parser.parse_buffer(@workbook.stream)
+      expect(workbook[@worksheet.sheet_name][107][107].value).to eq('')
+    end
+
     it 'should not escape valid XML extended UNICODE characters' do
       string_with_valid_chars = "\u{10000}\u{10FABC}\u{10FFFF}"
       cell = @worksheet.add_cell(14, 1, string_with_valid_chars.dup)
