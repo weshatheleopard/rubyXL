@@ -25,8 +25,11 @@ module RubyXL
     define_attribute(:'xml:space', %w{ preserve })
     define_element_name 'v'
 
+    # Set by the owning Cell right before writing: +true+ if an empty value has to be written as an empty +<v>+.
+    attr_accessor :keep_empty
+
     def before_write_xml
-      return false if (value.nil? || value == '')
+      return false if value.nil? || (value == '' && !keep_empty)
       self.value = RubyXL::Text.escape_bad_xml_chars(value)
       preserve_whitespace
       true
@@ -49,6 +52,13 @@ module RubyXL
     define_element_name 'c'
 
     attr_accessor :worksheet
+
+    def before_write_xml
+      # The empty <v> is the only thing that tells a string cell holding '' from a blank cell: without it
+      # Excel reads the cell as blank (ISBLANK is TRUE, COUNTA skips it), and it is read back as +nil+.
+      value_container&.keep_empty = (datatype == RubyXL::DataType::RAW_STRING) && formula.nil? && is.nil?
+      true
+    end
 
     def index_in_collection
       r.first_col
