@@ -179,9 +179,9 @@ module RubyXL
         if old_cell && old_cell.style_index != 0 &&
              old_range && old_range.style_index != old_cell.style_index then
 
-          c = RubyXL::Cell.new(:style_index => old_cell.style_index, :worksheet => self,
-                               :row => row_index, :column => column_index,
-                               :datatype => RubyXL::DataType::SHARED_STRING)
+          c = RubyXL::Cell.new(:style_index => old_cell.style_index, :datatype => RubyXL::DataType::SHARED_STRING)
+          c.worksheet = self
+          c.row = row_index
         end
 
         row.insert_cell_shift_right(c, column_index)

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require 'spec_helper'
-require 'rubyXL/convenience_methods/worksheet'
+require 'rubyXL/convenience_methods'
 
 SKIP_ROW_COL = 3
 
@@ -1083,6 +1083,19 @@ describe RubyXL::Worksheet do
       expect(subject[0][0]).to be_nil
       expect(subject[0][1].value).to eq(old_cell_value)
       expect(subject[0][1].formula.expression.to_s).to eq(old_cell_formula)
+    end
+
+    it 'should allow editing a cell that inherits the style of the shifted cell' do
+      original = subject.add_cell(2, 1, 'original')
+      original.change_font_bold(true)
+
+      subject.insert_column(1)
+      inserted = subject[2][1]
+      inserted.change_contents('new')
+
+      expect(inserted.value).to eq('new')
+      expect(inserted.style_index).to eq(original.style_index)
+      expect(subject[2][2].value).to eq('original')
     end
 
     it 'should insert a column at index specified, copying styles from column to "left"' do
