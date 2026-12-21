@@ -4,159 +4,158 @@ require 'spec_helper'
 require 'rubyXL/convenience_methods/workbook'
 
 describe RubyXL::Workbook do
-  before do
-    @workbook  = RubyXL::Workbook.new
-    @worksheet = @workbook.add_worksheet('Test Worksheet')
+  subject do
+    workbook  = RubyXL::Workbook.new
+    worksheet = workbook.add_worksheet('Test Worksheet')
 
-    11.times do |i|
-      11.times do |j|
-        @worksheet.add_cell(i, j, "#{i}:#{j}")
+    11.times do |y|
+      11.times do |x|
+        worksheet.add_cell(y, x, "#{x}:#{y}", "F#{x}:#{y}")
       end
     end
 
-    @cell = @worksheet[0][0]
+    workbook
   end
 
   describe '.new' do
     it 'should automatically create a blank worksheet named "Sheet1"' do
-      expect(@workbook[0]).not_to be_nil
-      expect(@workbook[0].sheet_name).to eq('Sheet1')
+      expect(subject[0]).not_to be_nil
+      expect(subject[0].sheet_name).to eq('Sheet1')
     end
   end
 
   describe '[]' do
     it 'should properly locate worksheet by index' do
-      expect(@workbook[1]).not_to be_nil
-      expect(@workbook[1].sheet_name).to eq('Test Worksheet')
+      expect(subject[1]).not_to be_nil
+      expect(subject[1].sheet_name).to eq('Test Worksheet')
     end
 
     it 'should properly locate worksheet by name' do
-      expect(@workbook['Test Worksheet']).not_to be_nil
-      expect(@workbook['Test Worksheet'].sheet_name).to eq('Test Worksheet')
+      expect(subject['Test Worksheet']).not_to be_nil
+      expect(subject['Test Worksheet'].sheet_name).to eq('Test Worksheet')
     end
   end
 
   describe '.add_worksheet' do
     it 'when not given a name, it should automatically pick a name "SheetX" that is not taken yet' do
-      expect(@workbook['Sheet2']).to be_nil
-      @workbook.add_worksheet
-      expect(@workbook['Sheet2']).not_to be_nil
-      expect(@workbook['Sheet2'].sheet_name).to eq('Sheet2')
+      expect(subject['Sheet2']).to be_nil
+      subject.add_worksheet
+      expect(subject['Sheet2']).not_to be_nil
+      expect(subject['Sheet2'].sheet_name).to eq('Sheet2')
 
-      expect(@workbook['Sheet3']).to be_nil
-      @workbook.add_worksheet
-      expect(@workbook['Sheet3']).not_to be_nil
-      expect(@workbook['Sheet3'].sheet_name).to eq('Sheet3')
+      expect(subject['Sheet3']).to be_nil
+      subject.add_worksheet
+      expect(subject['Sheet3']).not_to be_nil
+      expect(subject['Sheet3'].sheet_name).to eq('Sheet3')
     end
   end
 
   describe '.get_fill_color' do
     it 'should return the fill color of a particular style attribute' do
-      @cell.change_fill('000000')
-      expect(@workbook.get_fill_color(@workbook.cell_xfs[@cell.style_index])).to eq('000000')
+      subject[1][1][1].change_fill('000000')
+      expect(subject.get_fill_color(subject.cell_xfs[subject[1][1][1].style_index])).to eq('000000')
     end
 
     it 'should return white (ffffff) if no fill color is specified in style' do
-      expect(@workbook.get_fill_color(@workbook.cell_xfs[@cell.style_index])).to eq('ffffff')
+      expect(subject.get_fill_color(subject.cell_xfs[subject[1][1][1].style_index])).to eq('ffffff')
     end
   end
 
   describe '.application' do
     it 'should contain default application string' do
-      expect(@workbook.application).to eq(RubyXL::Workbook::APPLICATION)
+      expect(subject.application).to eq(RubyXL::Workbook::APPLICATION)
     end
 
     it 'should set application properly' do
-      @workbook.application = 'TEST APPLICATION'
-      expect(@workbook.application).to eq('TEST APPLICATION')
+      subject.application = 'TEST APPLICATION'
+      expect(subject.application).to eq('TEST APPLICATION')
     end
   end
 
   describe '.company' do
     it 'should have default company empty' do
-      expect(@workbook.company).to eq('')
+      expect(subject.company).to eq('')
     end
 
     it 'should set company properly' do
-      @workbook.company = 'TEST COMPANY'
-      expect(@workbook.company).to eq('TEST COMPANY')
+      subject.company = 'TEST COMPANY'
+      expect(subject.company).to eq('TEST COMPANY')
     end
   end
 
   describe '.appversion' do
     it 'should contain default appversion' do
-      expect(@workbook.appversion).to eq(RubyXL::Workbook::APPVERSION)
+      expect(subject.appversion).to eq(RubyXL::Workbook::APPVERSION)
     end
 
     it 'should set appversion properly' do
-      @workbook.appversion = '12.34'
-      expect(@workbook.appversion).to eq('12.34')
+      subject.appversion = '12.34'
+      expect(subject.appversion).to eq('12.34')
     end
   end
 
   describe '.creator' do
     it 'should contain default creator' do
-      expect(@workbook.creator).to be_nil
+      expect(subject.creator).to be_nil
     end
 
     it 'should set creator properly' do
-      @workbook.creator = 'CREATOR'
-      expect(@workbook.creator).to eq('CREATOR')
+      subject.creator = 'Some Creative Guy'
+      expect(subject.creator).to eq('Some Creative Guy')
     end
   end
 
   describe '.modifier' do
-    it 'should contain default modifier' do
-      expect(@workbook.modifier).to be_nil
+    it 'should contain no modifier by default' do
+      expect(subject.modifier).to be_nil
     end
 
     it 'should set modifier properly' do
-      @workbook.modifier = 'MODIFIER'
-      expect(@workbook.modifier).to eq('MODIFIER')
+      subject.modifier = 'Some Editor Guy'
+      expect(subject.modifier).to eq('Some Editor Guy')
     end
   end
 
   describe '.created_at' do
     it 'should contain current time by default' do
-      expect(@workbook.created_at).to be_a_kind_of(Time)
+      expect(subject.created_at).to be_a_kind_of(Time)
     end
 
     it 'should set modifier properly' do
       dt = Time.at(Time.now.to_i) # Strip time of microseconds
-      @workbook.created_at = dt
-      expect(@workbook.created_at.to_time).to eq(dt)
+      subject.created_at = dt
+      expect(subject.created_at.to_time).to eq(dt)
     end
   end
 
   describe '.created_at' do
     it 'should contain current time by default' do
-      expect(@workbook.modified_at).to be_a_kind_of(Time)
+      expect(subject.modified_at).to be_a_kind_of(Time)
     end
 
-    it 'should set modifier properly' do
+    it 'should set modified time properly' do
       dt = Time.at(Time.now.to_i) # Strip time of microseconds
-      @workbook.modified_at = dt
-      expect(@workbook.modified_at.to_time).to eq(dt)
+      subject.modified_at = dt
+      expect(subject.modified_at.to_time).to eq(dt)
     end
   end
 
   describe '.title' do
     it 'should contain default title' do
-      expect(@workbook.title).to be_nil
+      expect(subject.title).to be_nil
     end
 
     it 'should set title properly' do
-      @workbook.title = 'TITLE'
-      expect(@workbook.title).to eq('TITLE')
+      subject.title = 'TITLE'
+      expect(subject.title).to eq('TITLE')
     end
   end
 
   describe '.stream' do
     it 'It should not be confused by missing sheet_id' do
-      workbook = RubyXL::Workbook.new
-      workbook[0].sheet_id = 1
-      workbook.add_worksheet('Sheet2')
-      workbook.stream
+      subject[0].sheet_id = 1
+      subject.add_worksheet('Sheet2')
+      subject.stream
     end
 
     it 'should raise error if bad characters are present in worksheet name' do
@@ -202,9 +201,9 @@ describe RubyXL::Workbook do
 
   describe '.num_to_date' do
     it 'should properly convert known corner cases' do
-      expect(@workbook.num_to_date('44927.666666666664')).to eq(DateTime.new(2023, 1, 1, 16))
-      expect(@workbook.num_to_date('45000.1')).to eq(DateTime.new(2023, 3, 15, 2, 24))
-      expect(@workbook.num_to_date('25569.00001157407')).to eq(DateTime.new(1970, 1, 1, 0, 0, 1))
+      expect(subject.num_to_date('44927.666666666664')).to eq(DateTime.new(2023, 1, 1, 16))
+      expect(subject.num_to_date('45000.1')).to eq(DateTime.new(2023, 3, 15, 2, 24))
+      expect(subject.num_to_date('25569.00001157407')).to eq(DateTime.new(1970, 1, 1, 0, 0, 1))
     end
 
   end

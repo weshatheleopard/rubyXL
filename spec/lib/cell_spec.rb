@@ -697,9 +697,49 @@ describe RubyXL::Cell do
 
     it 'properly serializes the Cell with inline string' do
       cell = @worksheet.add_cell(103, 103)
-      cell.is = RubyXL::RichText.new(t: RubyXL::Text.new(value: 'Inline text'))
+
+      rich_text = RubyXL::RichText.new
+
+      run1 = RubyXL::RichTextRun.new
+      run1.r_pr = RubyXL::RunProperties.new
+      run1.r_pr.b = RubyXL::BooleanValue.new(:_ => true)
+      run1.r_pr.color = RubyXL::Color.new(:rgb => 'FFFF00')
+      run1.r_pr.sz = RubyXL::FloatValue.new(:val => '8')
+      run1.t = RubyXL::Text.new(:value => 'Yellow')
+      rich_text.r << run1
+
+      run2 = RubyXL::RichTextRun.new
+      run2.r_pr = RubyXL::RunProperties.new
+      run2.r_pr.i = RubyXL::BooleanValue.new(:_ => true)
+      run2.r_pr.color = RubyXL::Color.new(:rgb => '0000FF')
+      run2.r_pr.sz = RubyXL::FloatValue.new(:val => '16')
+      run2.t = RubyXL::Text.new(:value => 'River')
+      rich_text.r << run2
+
+      cell.is = rich_text
+
       xml_str = cell.write_xml.split("\n").last
-      expect(xml_str).to eq('<c r="CZ104" s="0" t="str"><is><t>Inline text</t></is></c>')
+
+      expect(xml_str).to eq('<c r="CZ104" s="0" t="str"><v/><is>' \
+                              '<r><rPr><b val="1"/><color rgb="FFFF00"/><sz val="8"/></rPr><t>Yellow</t></r>' \
+                              '<r><rPr><i val="1"/><color rgb="0000FF"/><sz val="16"/></rPr><t>River</t></r></is></c>')
+    end
+
+    it 'does not allow formula or value on the Cell of type Inline String' do
+      cell = @worksheet.add_cell(18, 1, "Some text")
+      @workbook.stream
+
+      expect do
+        cell = @worksheet.add_cell(18, 2, "Some text")
+        cell.datatype = RubyXL::DataType::INLINE_STRING
+        @workbook.stream
+      end.to raise_error(ArgumentError, /Formula or Value are not allowed/)
+
+      expect do
+        cell = @worksheet.add_cell(18, 3, nil, "=B3", :replace)
+        cell.datatype = RubyXL::DataType::INLINE_STRING
+        @workbook.stream
+      end.to raise_error(ArgumentError, /Formula or Value are not allowed/)
     end
 
     it 'should not escape valid XML extended UNICODE characters' do

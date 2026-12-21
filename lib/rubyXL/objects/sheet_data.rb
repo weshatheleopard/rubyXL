@@ -26,7 +26,7 @@ module RubyXL
     define_element_name 'v'
 
     def before_write_xml
-      return false if (value.nil? || value == '')
+      return false if value.nil?
       self.value = RubyXL::Text.escape_bad_xml_chars(value)
       preserve_whitespace
       true
@@ -40,11 +40,12 @@ module RubyXL
     define_attribute(:r,   :ref)
     define_attribute(:s,   :int,  :default => 0, :accessor => :style_index)
     define_attribute(:t,   RubyXL::ST_CellType,  :accessor => :datatype, :default => 'n')
-    define_attribute(:cm,  :int,  :default => 0)
-    define_attribute(:vm,  :int,  :default => 0)
-    define_attribute(:ph,  :bool, :default => false)
+    define_attribute(:cm,  :int,  :default => 0) # Cell Metadata Index
+    define_attribute(:vm,  :int,  :default => 0) # Value Metadata Index
+    define_attribute(:ph,  :bool, :default => false) # Show Phonetic
     define_child_node(RubyXL::Formula,   :accessor => :formula)
     define_child_node(RubyXL::CellValue, :accessor => :value_container)
+    # Note that Cell that contains `is` node should have `datatype` of `RubyXL::DataType::INLINE_STRING`
     define_child_node(RubyXL::RichText) # is
     define_element_name 'c'
 
@@ -141,6 +142,15 @@ module RubyXL
       return str
     end
 
+    def before_write_xml
+      if (datatype == RubyXL::DataType::INLINE_STRING) then
+        # "While a cell can have a formula element f and a value element v, when the cell's type t is inlineStr
+        # then only element is is allowed as a child element." - ISO/IEC 29500-1:2012(E)
+        # https://www.reginfo.gov/public/do/DownloadDocument?objectID=136723002#page=71
+        raise(ArgumentError, 'Formula or Value are not allowed in the InlineString cell') if formula || value_container
+      end
+      true
+    end
     include LegacyCell
   end
 
