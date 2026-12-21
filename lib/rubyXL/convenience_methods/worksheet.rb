@@ -173,15 +173,13 @@ module RubyXL
       sheet_data.rows.each_with_index { |row, row_index|
         next if row.nil? # Do not process blank rows
 
-        old_cell = row[column_index]
+        old_cell = row[column_index - 1] if column_index > 0
         c = nil
 
         if old_cell && old_cell.style_index != 0 &&
              old_range && old_range.style_index != old_cell.style_index then
-
-          c = RubyXL::Cell.new(:style_index => old_cell.style_index, :worksheet => self,
-                               :row => row_index, :column => column_index,
-                               :datatype => RubyXL::DataType::SHARED_STRING)
+          c = RubyXL::Cell.new(:style_index => old_cell.style_index)
+          c.worksheet = self
         end
 
         row.insert_cell_shift_right(c, column_index)
