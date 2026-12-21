@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>class RubyXL::Border - rubyXL 3.4.43</title>
+<title>class RubyXL::Border - rubyXL 3.5.0</title>
 
 
   <meta
@@ -24,7 +24,7 @@
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="class RubyXL::Border - rubyXL 3.4.43">
+<meta property="og:title" content="class RubyXL::Border - rubyXL 3.5.0">
 
 
 
@@ -36,7 +36,7 @@
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="class RubyXL::Border - rubyXL 3.4.43">
+<meta name="twitter:title" content="class RubyXL::Border - rubyXL 3.5.0">
 
 
 
@@ -308,7 +308,7 @@
 
 <header class="top-navbar">
   <a href="../index.html" class="navbar-brand">
-    rubyXL 3.4.43
+    rubyXL 3.5.0
   </a>
 
   <div class="navbar-search" data-search-container>
@@ -550,10 +550,10 @@
 
 
           <div class="method-source-code" id="get_edge_color-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/border.rb, line 53</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/border.rb, line 52</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">get_edge_color</span>(<span class="ruby-identifier">direction</span>)
   <span class="ruby-identifier">edge</span> = <span class="ruby-keyword">self</span>.<span class="ruby-identifier">send</span>(<span class="ruby-identifier">direction</span>)
-  <span class="ruby-identifier">edge</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">edge</span>.<span class="ruby-identifier">get_rgb_color</span>
+  <span class="ruby-identifier">edge</span>&amp;.<span class="ruby-identifier">get_rgb_color</span>
 <span class="ruby-keyword">end</span></pre>
           </div>
 
@@ -602,8 +602,7 @@
           <div class="method-source-code" id="get_edge_style-source">
             <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/border.rb, line 34</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">get_edge_style</span>(<span class="ruby-identifier">direction</span>)
-  <span class="ruby-identifier">edge</span> = <span class="ruby-keyword">self</span>.<span class="ruby-identifier">send</span>(<span class="ruby-identifier">direction</span>)
-  <span class="ruby-identifier">edge</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">edge</span>.<span class="ruby-identifier">style</span>
+  <span class="ruby-keyword">self</span>.<span class="ruby-identifier">send</span>(<span class="ruby-identifier">direction</span>)&amp;.<span class="ruby-identifier">style</span>
 <span class="ruby-keyword">end</span></pre>
           </div>
 
@@ -650,7 +649,7 @@
 
 
           <div class="method-source-code" id="set_edge_color-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/border.rb, line 58</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/border.rb, line 57</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">set_edge_color</span>(<span class="ruby-identifier">direction</span>, <span class="ruby-identifier">color</span>)
   <span class="ruby-identifier">edge</span> = <span class="ruby-keyword">self</span>.<span class="ruby-identifier">send</span>(<span class="ruby-identifier">direction</span>)
   <span class="ruby-keyword">if</span> <span class="ruby-identifier">edge</span>
@@ -706,7 +705,7 @@
 
 
           <div class="method-source-code" id="set_edge_style-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/border.rb, line 39</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/border.rb, line 38</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">set_edge_style</span>(<span class="ruby-identifier">direction</span>, <span class="ruby-identifier">style</span>, <span class="ruby-identifier">diagonals</span> = <span class="ruby-keyword">nil</span>)
   <span class="ruby-identifier">edge</span> = <span class="ruby-keyword">self</span>.<span class="ruby-identifier">send</span>(<span class="ruby-identifier">direction</span>)
   <span class="ruby-keyword">if</span> <span class="ruby-identifier">edge</span>

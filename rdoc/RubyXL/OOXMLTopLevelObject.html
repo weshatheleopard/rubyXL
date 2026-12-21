@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>class RubyXL::OOXMLTopLevelObject - rubyXL 3.4.43</title>
+<title>class RubyXL::OOXMLTopLevelObject - rubyXL 3.5.0</title>
 
 
   <meta
@@ -24,7 +24,7 @@
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="class RubyXL::OOXMLTopLevelObject - rubyXL 3.4.43">
+<meta property="og:title" content="class RubyXL::OOXMLTopLevelObject - rubyXL 3.5.0">
 
 
 
@@ -36,7 +36,7 @@
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="class RubyXL::OOXMLTopLevelObject - rubyXL 3.4.43">
+<meta name="twitter:title" content="class RubyXL::OOXMLTopLevelObject - rubyXL 3.5.0">
 
 
 
@@ -308,7 +308,7 @@
 
 <header class="top-navbar">
   <a href="../index.html" class="navbar-brand">
-    rubyXL 3.4.43
+    rubyXL 3.5.0
   </a>
 
   <div class="navbar-search" data-search-container>
@@ -613,9 +613,9 @@
 
 
           <div class="method-source-code" id="parse_file-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/ooxml_object.rb, line 450</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/ooxml_object.rb, line 449</span>
 <span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">parse_file</span>(<span class="ruby-identifier">zip_file</span>, <span class="ruby-identifier">file_path</span>)
-  <span class="ruby-identifier">entry</span> = <span class="ruby-identifier">zip_file</span>.<span class="ruby-identifier">find_entry</span>(<span class="ruby-constant">RubyXL</span><span class="ruby-operator">::</span><span class="ruby-identifier">from_root</span>(<span class="ruby-identifier">file_path</span>))
+  <span class="ruby-identifier">entry</span> = <span class="ruby-identifier">zip_file</span>.<span class="ruby-identifier">find_entry</span>(<span class="ruby-constant">RubyXL</span>.<span class="ruby-identifier">from_root</span>(<span class="ruby-identifier">file_path</span>))
   <span class="ruby-comment"># Accomodate for Nokogiri Java implementation which is incapable of reading from a stream</span>
   <span class="ruby-identifier">entry</span> <span class="ruby-operator">&amp;&amp;</span> (<span class="ruby-identifier">entry</span>.<span class="ruby-identifier">get_input_stream</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">f</span><span class="ruby-operator">|</span> <span class="ruby-identifier">parse</span>(<span class="ruby-keyword">defined?</span>(<span class="ruby-constant">JRUBY_VERSION</span>) <span class="ruby-operator">?</span> <span class="ruby-identifier">f</span>.<span class="ruby-identifier">read</span> <span class="ruby-operator">:</span> <span class="ruby-identifier">f</span>) })
 <span class="ruby-keyword">end</span></pre>
@@ -672,7 +672,7 @@
 
 
           <div class="method-source-code" id="set_namespaces-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/ooxml_object.rb, line 442</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/ooxml_object.rb, line 441</span>
 <span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">set_namespaces</span>(<span class="ruby-identifier">namespace_hash</span>)
   <span class="ruby-keyword">self</span>.<span class="ruby-identifier">class_variable_set</span>(<span class="ruby-value">:</span><span class="ruby-value">@@ooxml_namespaces</span>, <span class="ruby-identifier">namespace_hash</span>)
 <span class="ruby-keyword">end</span></pre>
@@ -748,11 +748,11 @@
 
 
           <div class="method-source-code" id="add_to_zip-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/ooxml_object.rb, line 459</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/ooxml_object.rb, line 458</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">add_to_zip</span>(<span class="ruby-identifier">zip_stream</span>)
   <span class="ruby-identifier">xml_string</span> = <span class="ruby-identifier">write_xml</span>
   <span class="ruby-keyword">return</span> <span class="ruby-keyword">false</span> <span class="ruby-keyword">if</span> <span class="ruby-identifier">xml_string</span>.<span class="ruby-identifier">empty?</span>
-  <span class="ruby-identifier">zip_stream</span>.<span class="ruby-identifier">put_next_entry</span>(<span class="ruby-constant">RubyXL</span><span class="ruby-operator">::</span><span class="ruby-identifier">from_root</span>(<span class="ruby-keyword">self</span>.<span class="ruby-identifier">xlsx_path</span>))
+  <span class="ruby-identifier">zip_stream</span>.<span class="ruby-identifier">put_next_entry</span>(<span class="ruby-constant">RubyXL</span>.<span class="ruby-identifier">from_root</span>(<span class="ruby-keyword">self</span>.<span class="ruby-identifier">xlsx_path</span>))
   <span class="ruby-identifier">zip_stream</span>.<span class="ruby-identifier">write</span>(<span class="ruby-identifier">xml_string</span>)
   <span class="ruby-keyword">true</span>
 <span class="ruby-keyword">end</span></pre>
@@ -807,7 +807,7 @@
 
 
           <div class="method-source-code" id="file_index-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/ooxml_object.rb, line 467</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/ooxml_object.rb, line 466</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">file_index</span>
   <span class="ruby-identifier">root</span>.<span class="ruby-identifier">rels_hash</span>[<span class="ruby-keyword">self</span>.<span class="ruby-identifier">class</span>].<span class="ruby-identifier">index</span>{ <span class="ruby-operator">|</span><span class="ruby-identifier">f</span><span class="ruby-operator">|</span> <span class="ruby-identifier">f</span>.<span class="ruby-identifier">equal?</span>(<span class="ruby-keyword">self</span>) }.<span class="ruby-identifier">to_i</span> <span class="ruby-operator">+</span> <span class="ruby-value">1</span>
 <span class="ruby-keyword">end</span></pre>
@@ -856,7 +856,7 @@
 
 
           <div class="method-source-code" id="xlsx_path-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/ooxml_object.rb, line 432</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/ooxml_object.rb, line 431</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">xlsx_path</span>
   <span class="ruby-identifier">raise</span> <span class="ruby-constant">RuntimeError</span>, <span class="ruby-string">&#39;</span><span class="ruby-string">Subclass responsebility</span><span class="ruby-string">&#39;</span>
 <span class="ruby-keyword">end</span></pre>

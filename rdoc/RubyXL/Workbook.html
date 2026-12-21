@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>class RubyXL::Workbook - rubyXL 3.4.43</title>
+<title>class RubyXL::Workbook - rubyXL 3.5.0</title>
 
 
   <meta
@@ -24,7 +24,7 @@
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="class RubyXL::Workbook - rubyXL 3.4.43">
+<meta property="og:title" content="class RubyXL::Workbook - rubyXL 3.5.0">
 
 
 
@@ -36,7 +36,7 @@
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="class RubyXL::Workbook - rubyXL 3.4.43">
+<meta name="twitter:title" content="class RubyXL::Workbook - rubyXL 3.5.0">
 
 
 
@@ -308,7 +308,7 @@
 
 <header class="top-navbar">
   <a href="../index.html" class="navbar-brand">
-    rubyXL 3.4.43
+    rubyXL 3.5.0
   </a>
 
   <div class="navbar-search" data-search-container>
@@ -794,7 +794,7 @@
 
 
           <div class="method-source-code" id="new-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 457</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 461</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">initialize</span>(<span class="ruby-identifier">worksheets</span> = [], <span class="ruby-identifier">src_file_path</span> = <span class="ruby-keyword">nil</span>, <span class="ruby-identifier">creator</span> = <span class="ruby-keyword">nil</span>, <span class="ruby-identifier">modifier</span> = <span class="ruby-keyword">nil</span>, <span class="ruby-identifier">created_at</span> = <span class="ruby-keyword">nil</span>,
                <span class="ruby-identifier">company</span> = <span class="ruby-string">&#39;</span><span class="ruby-string">&#39;</span>, <span class="ruby-identifier">application</span> = <span class="ruby-constant">APPLICATION</span>, <span class="ruby-identifier">appversion</span> = <span class="ruby-constant">APPVERSION</span>, <span class="ruby-identifier">date1904</span> = <span class="ruby-value">0</span>,
                <span class="ruby-identifier">is_template</span> = <span class="ruby-keyword">false</span>)
@@ -888,7 +888,7 @@
 
 
           <div class="method-source-code" id="5B-5D-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 490</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 494</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">[]</span>(<span class="ruby-identifier">ind</span>)
   <span class="ruby-keyword">case</span> <span class="ruby-identifier">ind</span>
   <span class="ruby-keyword">when</span> <span class="ruby-constant">Integer</span> <span class="ruby-keyword">then</span> <span class="ruby-identifier">worksheets</span>[<span class="ruby-identifier">ind</span>]
@@ -940,14 +940,14 @@
 
 
           <div class="method-source-code" id="add_worksheet-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 500</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 504</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">add_worksheet</span>(<span class="ruby-identifier">name</span> = <span class="ruby-keyword">nil</span>)
   <span class="ruby-keyword">if</span> <span class="ruby-identifier">name</span>.<span class="ruby-identifier">nil?</span> <span class="ruby-keyword">then</span>
     <span class="ruby-identifier">n</span> = <span class="ruby-value">0</span>
 
-    <span class="ruby-keyword">begin</span>
-      <span class="ruby-identifier">name</span> = <span class="ruby-constant">SHEET_NAME_TEMPLATE</span> <span class="ruby-operator">%</span> (<span class="ruby-identifier">n</span> += <span class="ruby-value">1</span>)
-    <span class="ruby-keyword">end</span> <span class="ruby-keyword">until</span> <span class="ruby-keyword">self</span>[<span class="ruby-identifier">name</span>].<span class="ruby-identifier">nil?</span>
+    <span class="ruby-identifier">loop</span> <span class="ruby-keyword">do</span>
+      <span class="ruby-keyword">break</span> <span class="ruby-keyword">unless</span> <span class="ruby-keyword">self</span>[(<span class="ruby-identifier">name</span> = <span class="ruby-constant">SHEET_NAME_TEMPLATE</span> <span class="ruby-operator">%</span> (<span class="ruby-identifier">n</span> += <span class="ruby-value">1</span>))]
+    <span class="ruby-keyword">end</span>
   <span class="ruby-keyword">end</span>
 
   <span class="ruby-identifier">new_worksheet</span> = <span class="ruby-constant">Worksheet</span>.<span class="ruby-identifier">new</span>(<span class="ruby-value">:</span><span class="ruby-value">workbook</span> <span class="ruby-operator">=&gt;</span> <span class="ruby-keyword">self</span>, <span class="ruby-value">:</span><span class="ruby-value">sheet_name</span> <span class="ruby-operator">=&gt;</span> <span class="ruby-identifier">name</span>)
@@ -1001,7 +1001,7 @@
 
 
           <div class="method-source-code" id="application-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 539</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 543</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">application</span>
   <span class="ruby-identifier">root</span>.<span class="ruby-identifier">document_properties</span>.<span class="ruby-identifier">application</span>&amp;.<span class="ruby-identifier">value</span>
 <span class="ruby-keyword">end</span></pre>
@@ -1050,7 +1050,7 @@
 
 
           <div class="method-source-code" id="application-3D-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 543</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 547</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">application=</span>(<span class="ruby-identifier">v</span>)
   <span class="ruby-identifier">root</span>.<span class="ruby-identifier">document_properties</span>.<span class="ruby-identifier">application</span> ||= <span class="ruby-constant">StringNode</span>.<span class="ruby-identifier">new</span>
   <span class="ruby-identifier">root</span>.<span class="ruby-identifier">document_properties</span>.<span class="ruby-identifier">application</span>.<span class="ruby-identifier">value</span> = <span class="ruby-identifier">v</span>
@@ -1100,7 +1100,7 @@
 
 
           <div class="method-source-code" id="appversion-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 548</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 552</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">appversion</span>
   <span class="ruby-identifier">root</span>.<span class="ruby-identifier">document_properties</span>.<span class="ruby-identifier">app_version</span>&amp;.<span class="ruby-identifier">value</span>
 <span class="ruby-keyword">end</span></pre>
@@ -1149,7 +1149,7 @@
 
 
           <div class="method-source-code" id="appversion-3D-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 552</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 556</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">appversion=</span>(<span class="ruby-identifier">v</span>)
   <span class="ruby-identifier">root</span>.<span class="ruby-identifier">document_properties</span>.<span class="ruby-identifier">app_version</span> ||= <span class="ruby-constant">StringNode</span>.<span class="ruby-identifier">new</span>
   <span class="ruby-identifier">root</span>.<span class="ruby-identifier">document_properties</span>.<span class="ruby-identifier">app_version</span>.<span class="ruby-identifier">value</span> = <span class="ruby-identifier">v</span>
@@ -1264,7 +1264,7 @@
 
 
           <div class="method-source-code" id="company-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 530</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 534</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">company</span>
   <span class="ruby-identifier">root</span>.<span class="ruby-identifier">document_properties</span>.<span class="ruby-identifier">company</span>&amp;.<span class="ruby-identifier">value</span>
 <span class="ruby-keyword">end</span></pre>
@@ -1313,7 +1313,7 @@
 
 
           <div class="method-source-code" id="company-3D-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 534</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 538</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">company=</span>(<span class="ruby-identifier">v</span>)
   <span class="ruby-identifier">root</span>.<span class="ruby-identifier">document_properties</span>.<span class="ruby-identifier">company</span> ||= <span class="ruby-constant">StringNode</span>.<span class="ruby-identifier">new</span>
   <span class="ruby-identifier">root</span>.<span class="ruby-identifier">document_properties</span>.<span class="ruby-identifier">company</span>.<span class="ruby-identifier">value</span> = <span class="ruby-identifier">v</span>
@@ -1415,7 +1415,7 @@
 
 
           <div class="method-source-code" id="created_at-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 514</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 518</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">created_at</span>
   <span class="ruby-identifier">root</span>.<span class="ruby-identifier">core_properties</span>.<span class="ruby-identifier">created_at</span>
 <span class="ruby-keyword">end</span></pre>
@@ -1464,7 +1464,7 @@
 
 
           <div class="method-source-code" id="created_at-3D-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 518</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 522</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">created_at=</span>(<span class="ruby-identifier">v</span>)
   <span class="ruby-identifier">root</span>.<span class="ruby-identifier">core_properties</span>.<span class="ruby-identifier">created_at</span> = <span class="ruby-identifier">v</span>
 <span class="ruby-keyword">end</span></pre>
@@ -1513,7 +1513,7 @@
 
 
           <div class="method-source-code" id="creator-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 557</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 561</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">creator</span>
   <span class="ruby-identifier">root</span>.<span class="ruby-identifier">core_properties</span>.<span class="ruby-identifier">creator</span>
 <span class="ruby-keyword">end</span></pre>
@@ -1562,7 +1562,7 @@
 
 
           <div class="method-source-code" id="creator-3D-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 561</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 565</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">creator=</span>(<span class="ruby-identifier">v</span>)
   <span class="ruby-identifier">root</span>.<span class="ruby-identifier">core_properties</span>.<span class="ruby-identifier">creator</span> = <span class="ruby-identifier">v</span>
 <span class="ruby-keyword">end</span></pre>
@@ -1611,7 +1611,7 @@
 
 
           <div class="method-source-code" id="date1904-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 573</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 577</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">date1904</span>
   <span class="ruby-identifier">workbook_properties</span>&amp;.<span class="ruby-identifier">date1904</span>
 <span class="ruby-keyword">end</span></pre>
@@ -1660,7 +1660,7 @@
 
 
           <div class="method-source-code" id="date1904-3D-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 577</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 581</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">date1904=</span>(<span class="ruby-identifier">v</span>)
   <span class="ruby-keyword">self</span>.<span class="ruby-identifier">workbook_properties</span> ||= <span class="ruby-constant">RubyXL</span><span class="ruby-operator">::</span><span class="ruby-constant">WorkbookProperties</span>.<span class="ruby-identifier">new</span>
   <span class="ruby-identifier">workbook_properties</span>.<span class="ruby-identifier">date1904</span> = <span class="ruby-identifier">v</span>
@@ -1762,7 +1762,7 @@
 
 
           <div class="method-source-code" id="modified_at-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 522</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 526</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">modified_at</span>
   <span class="ruby-identifier">root</span>.<span class="ruby-identifier">core_properties</span>.<span class="ruby-identifier">modified_at</span>
 <span class="ruby-keyword">end</span></pre>
@@ -1811,7 +1811,7 @@
 
 
           <div class="method-source-code" id="modified_at-3D-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 526</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 530</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">modified_at=</span>(<span class="ruby-identifier">v</span>)
   <span class="ruby-identifier">root</span>.<span class="ruby-identifier">core_properties</span>.<span class="ruby-identifier">modified_at</span> = <span class="ruby-identifier">v</span>
 <span class="ruby-keyword">end</span></pre>
@@ -1860,7 +1860,7 @@
 
 
           <div class="method-source-code" id="modifier-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 565</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 569</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">modifier</span>
   <span class="ruby-identifier">root</span>.<span class="ruby-identifier">core_properties</span>.<span class="ruby-identifier">modifier</span>
 <span class="ruby-keyword">end</span></pre>
@@ -1909,7 +1909,7 @@
 
 
           <div class="method-source-code" id="modifier-3D-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 569</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 573</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">modifier=</span>(<span class="ruby-identifier">v</span>)
   <span class="ruby-identifier">root</span>.<span class="ruby-identifier">core_properties</span>.<span class="ruby-identifier">modifier</span> = <span class="ruby-identifier">v</span>
 <span class="ruby-keyword">end</span></pre>
@@ -1960,7 +1960,10 @@
           <div class="method-source-code" id="num_to_date-source">
             <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/workbook.rb, line 440</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">num_to_date</span>(<span class="ruby-identifier">num</span>)
-  <span class="ruby-keyword">return</span> <span class="ruby-keyword">nil</span> <span class="ruby-keyword">if</span> <span class="ruby-identifier">num</span>.<span class="ruby-identifier">nil?</span>
+  <span class="ruby-keyword">case</span> <span class="ruby-identifier">num</span>
+  <span class="ruby-keyword">when</span> <span class="ruby-constant">String</span> <span class="ruby-keyword">then</span> <span class="ruby-identifier">num</span> = <span class="ruby-constant">Rational</span>(<span class="ruby-identifier">num</span>)
+  <span class="ruby-keyword">when</span> <span class="ruby-constant">NilClass</span> <span class="ruby-keyword">then</span> <span class="ruby-keyword">return</span> <span class="ruby-keyword">nil</span>
+  <span class="ruby-keyword">end</span>
 
   <span class="ruby-comment"># Bug-for-bug Excel compatibility (https://web.archive.org/web/20070403035139/http://support.microsoft.com/kb/214058)</span>
   <span class="ruby-keyword">if</span> <span class="ruby-identifier">num</span> <span class="ruby-operator">&lt;</span> <span class="ruby-constant">MARCH_1_1900</span> <span class="ruby-keyword">then</span>
@@ -1968,7 +1971,8 @@
   <span class="ruby-keyword">end</span>
 
   <span class="ruby-identifier">dateparts</span> = <span class="ruby-identifier">num</span>.<span class="ruby-identifier">divmod</span>(<span class="ruby-value">1</span>)
-  <span class="ruby-identifier">base_date</span> <span class="ruby-operator">+</span> (<span class="ruby-identifier">dateparts</span>[<span class="ruby-value">0</span>] <span class="ruby-operator">+</span> ((<span class="ruby-identifier">dateparts</span>[<span class="ruby-value">1</span>] <span class="ruby-operator">*</span> <span class="ruby-value">86400</span>).<span class="ruby-identifier">round</span>(<span class="ruby-value">6</span>).<span class="ruby-identifier">quo</span>(<span class="ruby-value">86400</span>)))
+  <span class="ruby-comment"># Excel supports time preicion down to milliseconds only.</span>
+  <span class="ruby-identifier">base_date</span> <span class="ruby-operator">+</span> (<span class="ruby-identifier">dateparts</span>[<span class="ruby-value">0</span>] <span class="ruby-operator">+</span> ((<span class="ruby-identifier">dateparts</span>[<span class="ruby-value">1</span>] <span class="ruby-operator">*</span> <span class="ruby-value">86400</span>).<span class="ruby-identifier">round</span>(<span class="ruby-value">3</span>).<span class="ruby-identifier">quo</span>(<span class="ruby-value">86400</span>)))
 <span class="ruby-keyword">end</span></pre>
           </div>
 

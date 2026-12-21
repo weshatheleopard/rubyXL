@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>class RubyXL::Reference - rubyXL 3.4.43</title>
+<title>class RubyXL::Reference - rubyXL 3.5.0</title>
 
 
   <meta
@@ -24,7 +24,7 @@
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="class RubyXL::Reference - rubyXL 3.4.43">
+<meta property="og:title" content="class RubyXL::Reference - rubyXL 3.5.0">
 
 
 
@@ -39,7 +39,7 @@
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="class RubyXL::Reference - rubyXL 3.4.43">
+<meta name="twitter:title" content="class RubyXL::Reference - rubyXL 3.5.0">
 
 
 
@@ -314,7 +314,7 @@
 
 <header class="top-navbar">
   <a href="../index.html" class="navbar-brand">
-    rubyXL 3.4.43
+    rubyXL 3.5.0
   </a>
 
   <div class="navbar-search" data-search-container>
@@ -778,7 +778,7 @@
     <span class="ruby-keyword">break</span> <span class="ruby-keyword">if</span> <span class="ruby-identifier">col</span> <span class="ruby-operator">&lt;</span> <span class="ruby-value">0</span>
   <span class="ruby-keyword">end</span>
 
-  <span class="ruby-string">&quot;</span><span class="ruby-string">#{</span><span class="ruby-identifier">col_abs</span> <span class="ruby-operator">?</span> <span class="ruby-string">&#39;</span><span class="ruby-string">$</span><span class="ruby-string">&#39;</span> <span class="ruby-operator">:</span> <span class="ruby-string">&#39;</span><span class="ruby-string">&#39;</span><span class="ruby-string">}</span><span class="ruby-string">#{</span><span class="ruby-identifier">col_ref</span><span class="ruby-string">}</span><span class="ruby-string">#{</span><span class="ruby-identifier">row_abs</span> <span class="ruby-operator">?</span> <span class="ruby-string">&#39;</span><span class="ruby-string">$</span><span class="ruby-string">&#39;</span> <span class="ruby-operator">:</span> <span class="ruby-string">&#39;</span><span class="ruby-string">&#39;</span><span class="ruby-string">}</span><span class="ruby-string">#{</span><span class="ruby-identifier">row</span> <span class="ruby-operator">+</span> <span class="ruby-value">1</span><span class="ruby-string">}</span><span class="ruby-string">&quot;</span>
+  <span class="ruby-string">&quot;</span><span class="ruby-string">#{</span><span class="ruby-string">&#39;</span><span class="ruby-string">$</span><span class="ruby-string">&#39;</span> <span class="ruby-keyword">if</span> <span class="ruby-identifier">col_abs</span><span class="ruby-string">}</span><span class="ruby-string">#{</span><span class="ruby-identifier">col_ref</span><span class="ruby-string">}</span><span class="ruby-string">#{</span><span class="ruby-string">&#39;</span><span class="ruby-string">$</span><span class="ruby-string">&#39;</span> <span class="ruby-keyword">if</span> <span class="ruby-identifier">row_abs</span><span class="ruby-string">}</span><span class="ruby-string">#{</span><span class="ruby-identifier">row</span> <span class="ruby-operator">+</span> <span class="ruby-value">1</span><span class="ruby-string">}</span><span class="ruby-string">&quot;</span>
 <span class="ruby-keyword">end</span></pre>
           </div>
 
@@ -842,7 +842,7 @@
       <span class="ruby-identifier">match_data</span> = <span class="ruby-identifier">str</span>.<span class="ruby-identifier">match</span>(<span class="ruby-regexp">/^(&#39;(?&lt;sheet_name1&gt;[^&#39;]+)&#39;|(?&lt;sheet_name2&gt;[^&#39;]+))!/</span>)
       <span class="ruby-keyword">if</span> <span class="ruby-identifier">match_data</span> <span class="ruby-keyword">then</span>
         <span class="ruby-ivar">@sheet_name</span> = <span class="ruby-identifier">match_data</span>[<span class="ruby-string">&#39;</span><span class="ruby-string">sheet_name1</span><span class="ruby-string">&#39;</span>] <span class="ruby-operator">||</span> <span class="ruby-identifier">match_data</span>[<span class="ruby-string">&#39;</span><span class="ruby-string">sheet_name2</span><span class="ruby-string">&#39;</span>]
-        <span class="ruby-identifier">str</span> = <span class="ruby-identifier">str</span>[<span class="ruby-identifier">match_data</span>[<span class="ruby-value">0</span>].<span class="ruby-identifier">size</span>..-<span class="ruby-value">1</span>]
+        <span class="ruby-identifier">str</span> = <span class="ruby-identifier">str</span>[<span class="ruby-identifier">match_data</span>[<span class="ruby-value">0</span>].<span class="ruby-identifier">size</span>..]
       <span class="ruby-keyword">end</span>
 
       <span class="ruby-identifier">from</span>, <span class="ruby-identifier">to</span> = <span class="ruby-identifier">str</span>.<span class="ruby-identifier">split</span>(<span class="ruby-string">&#39;</span><span class="ruby-string">:</span><span class="ruby-string">&#39;</span>)
@@ -1028,7 +1028,7 @@
           <div class="method-source-code" id="col_range-source">
             <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/reference.rb, line 54</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">col_range</span>
-  <span class="ruby-identifier">warn</span> <span class="ruby-string">&quot;</span><span class="ruby-string">[DEPRECATION] `col_range` is deprecated. Please use `first_col` and `last_col` instead.</span><span class="ruby-string">&quot;</span>
+  <span class="ruby-identifier">warn</span> <span class="ruby-string">&#39;</span><span class="ruby-string">[DEPRECATION] `col_range` is deprecated. Please use `first_col` and `last_col` instead.</span><span class="ruby-string">&#39;</span>
   <span class="ruby-ivar">@col_range</span> ||= <span class="ruby-constant">Range</span>.<span class="ruby-identifier">new</span>(<span class="ruby-ivar">@first_col</span>, <span class="ruby-ivar">@last_col</span>)
 <span class="ruby-keyword">end</span></pre>
           </div>
@@ -1241,7 +1241,7 @@
           <div class="method-source-code" id="row_range-source">
             <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/reference.rb, line 49</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">row_range</span>
-  <span class="ruby-identifier">warn</span> <span class="ruby-string">&quot;</span><span class="ruby-string">[DEPRECATION] `row_range` is deprecated. Please use `first_row` and `last_row` instead.</span><span class="ruby-string">&quot;</span>
+  <span class="ruby-identifier">warn</span> <span class="ruby-string">&#39;</span><span class="ruby-string">[DEPRECATION] `row_range` is deprecated. Please use `first_row` and `last_row` instead.</span><span class="ruby-string">&#39;</span>
   <span class="ruby-ivar">@row_range</span> ||= <span class="ruby-constant">Range</span>.<span class="ruby-identifier">new</span>(<span class="ruby-ivar">@first_row</span>, <span class="ruby-ivar">@last_row</span>)
 <span class="ruby-keyword">end</span></pre>
           </div>

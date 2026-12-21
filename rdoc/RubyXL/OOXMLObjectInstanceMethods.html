@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>module RubyXL::OOXMLObjectInstanceMethods - rubyXL 3.4.43</title>
+<title>module RubyXL::OOXMLObjectInstanceMethods - rubyXL 3.5.0</title>
 
 
   <meta
@@ -24,7 +24,7 @@
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="module RubyXL::OOXMLObjectInstanceMethods - rubyXL 3.4.43">
+<meta property="og:title" content="module RubyXL::OOXMLObjectInstanceMethods - rubyXL 3.5.0">
 
 
 
@@ -39,7 +39,7 @@
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="module RubyXL::OOXMLObjectInstanceMethods - rubyXL 3.4.43">
+<meta name="twitter:title" content="module RubyXL::OOXMLObjectInstanceMethods - rubyXL 3.5.0">
 
 
 
@@ -314,7 +314,7 @@
 
 <header class="top-navbar">
   <a href="../index.html" class="navbar-brand">
-    rubyXL 3.4.43
+    rubyXL 3.5.0
   </a>
 
   <div class="navbar-search" data-search-container>
@@ -581,7 +581,7 @@
 
 
           <div class="method-source-code" id="included-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/ooxml_object.rb, line 226</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/ooxml_object.rb, line 225</span>
 <span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">included</span>(<span class="ruby-identifier">klass</span>)
   <span class="ruby-identifier">klass</span>.<span class="ruby-identifier">extend</span> <span class="ruby-constant">RubyXL</span><span class="ruby-operator">::</span><span class="ruby-constant">OOXMLObjectClassMethods</span>
 <span class="ruby-keyword">end</span></pre>
@@ -630,7 +630,7 @@
 
 
           <div class="method-source-code" id="new-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/ooxml_object.rb, line 235</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/ooxml_object.rb, line 234</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">initialize</span>(<span class="ruby-identifier">params</span> = <span class="ruby-keyword">nil</span>)
   <span class="ruby-ivar">@local_namespaces</span> = <span class="ruby-keyword">nil</span>
 
@@ -699,7 +699,7 @@
 
 
           <div class="method-source-code" id="3D-3D-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/ooxml_object.rb, line 262</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/ooxml_object.rb, line 261</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">==</span>(<span class="ruby-identifier">other</span>)
   <span class="ruby-identifier">other</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-keyword">self</span>.<span class="ruby-identifier">class</span>) <span class="ruby-operator">&amp;&amp;</span>
     <span class="ruby-identifier">obtain_class_variable</span>(<span class="ruby-value">:</span><span class="ruby-value">@@ooxml_attributes</span>).<span class="ruby-identifier">all?</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">_k</span>, <span class="ruby-identifier">v</span><span class="ruby-operator">|</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">send</span>(<span class="ruby-identifier">v</span>[<span class="ruby-value">:</span><span class="ruby-value">accessor</span>]) <span class="ruby-operator">==</span> <span class="ruby-identifier">other</span>.<span class="ruby-identifier">send</span>(<span class="ruby-identifier">v</span>[<span class="ruby-value">:</span><span class="ruby-value">accessor</span>]) } <span class="ruby-operator">&amp;&amp;</span>
@@ -750,7 +750,7 @@
 
 
           <div class="method-source-code" id="before_write_xml-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/ooxml_object.rb, line 361</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/ooxml_object.rb, line 360</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">before_write_xml</span>
   <span class="ruby-comment">#TODO# This will go away once containers are fully implemented.</span>
   <span class="ruby-identifier">child_nodes</span> = <span class="ruby-identifier">obtain_class_variable</span>(<span class="ruby-value">:</span><span class="ruby-value">@@ooxml_child_nodes</span>)
@@ -804,7 +804,7 @@
 
 
           <div class="method-source-code" id="index_in_collection-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/ooxml_object.rb, line 349</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/ooxml_object.rb, line 348</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">index_in_collection</span>
   <span class="ruby-keyword">nil</span>
 <span class="ruby-keyword">end</span></pre>
@@ -853,7 +853,7 @@
 
 
           <div class="method-source-code" id="init_child_nodes-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/ooxml_object.rb, line 245</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/ooxml_object.rb, line 244</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">init_child_nodes</span>(<span class="ruby-identifier">params</span>)
   <span class="ruby-identifier">obtain_class_variable</span>(<span class="ruby-value">:</span><span class="ruby-value">@@ooxml_child_nodes</span>).<span class="ruby-identifier">each_value</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">v</span><span class="ruby-operator">|</span>
     <span class="ruby-identifier">initial_value</span> =
@@ -910,7 +910,7 @@
 
 
           <div class="method-source-code" id="write_xml-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/ooxml_object.rb, line 282</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/rubyXL/objects/ooxml_object.rb, line 281</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">write_xml</span>(<span class="ruby-identifier">xml</span> = <span class="ruby-keyword">nil</span>, <span class="ruby-identifier">node_name_override</span> = <span class="ruby-keyword">nil</span>)
   <span class="ruby-keyword">if</span> <span class="ruby-identifier">xml</span>.<span class="ruby-identifier">nil?</span> <span class="ruby-keyword">then</span>
     <span class="ruby-identifier">seed_xml</span> = <span class="ruby-constant">Nokogiri</span><span class="ruby-operator">::</span><span class="ruby-constant">XML</span>(<span class="ruby-string">&#39;</span><span class="ruby-string">&lt;?xml version = &quot;1.0&quot; standalone =&quot;yes&quot;?&gt;</span><span class="ruby-string">&#39;</span>)

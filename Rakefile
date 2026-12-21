@@ -113,11 +113,20 @@ task :release => :preload_library  do
   `gem release`
 end
 
+def bump(&block)
+  major, minor, patch = RubyXL::VERSION.split('.')
+  new_ver = yield(major, minor, patch).join('.')
+  File.write('lib/rubyXL/version.rb', File.read('lib/rubyXL/version.rb').gsub(/VERSION.+$/, "VERSION = '#{new_ver}'"))
+  spec = Gem::Specification.load('rubyXL.gemspec')
+  spec.version = new_ver
+  File.write(spec.loaded_from, spec.to_ruby)
+end
+
 namespace :version do
   namespace :bump do
     desc 'Bump the major version by 1'
     task :major do
-      `gem bump major --no-commit`
+      bump { |major, minor, patch| [ major.succ, 0, 0 ] }
     end
   end
 end
@@ -126,7 +135,7 @@ namespace :version do
   namespace :bump do
     desc 'Bump the minor version by 1'
     task :minor do
-      `gem bump minor --no-commit`
+      bump { |major, minor, patch| [ major, minor.succ, 0 ] }
     end
   end
 end
@@ -135,7 +144,7 @@ namespace :version do
   namespace :bump do
     desc 'Bump the patch version by 1'
     task :patch do
-      `gem bump patch --no-commit`
+      bump { |major, minor, patch| [ major, minor, patch.succ ] }
     end
   end
 end
