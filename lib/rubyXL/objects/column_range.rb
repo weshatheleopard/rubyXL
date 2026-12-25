@@ -19,7 +19,7 @@ module RubyXL
 
     def delete_column(col_index)
       col = col_index + 1
-      self.min -= 1 if min >= col
+      self.min -= 1 if min > col
       self.max -= 1 if max >= col
     end
 
@@ -85,6 +85,11 @@ module RubyXL
 
     def insert_column(col_index)
       self.each { |range| range.insert_column(col_index) }
+    end
+
+    def delete_column(col_index)
+      self.each { |range| range.delete_column(col_index) }
+      self.reject! { |range| range.max < range.min } # The deleted column had a range of its own
     end
 
     def before_write_xml

@@ -923,6 +923,21 @@ describe RubyXL::Worksheet do
       expect(subject.get_column_font_name(0)).to eq('Courier')
     end
 
+    it 'should remove the column range of the deleted column' do
+      subject.change_column_width(0, 10)
+      subject.change_column_width(1, 20)
+      subject.delete_column(0)
+      expect(subject.cols.map { |range| [ range.min, range.max ] }).to eq([ [ 1, 1 ] ])
+      expect(subject.get_column_width(0)).to eq(20)
+    end
+
+    it 'should shorten a column range that includes the deleted column' do
+      subject.cols << RubyXL::ColumnRange.new(:min => 1, :max => 3, :width => 33)
+      subject.cols << RubyXL::ColumnRange.new(:min => 4, :max => 5, :width => 44)
+      subject.delete_column(0)
+      expect(subject.cols.map { |range| [ range.min, range.max ] }).to eq([ [ 1, 2 ], [ 3, 4 ] ])
+    end
+
     it 'should preserve (rather than fix) formulas that reference cells in "pushed left" columns' do
       subject.add_cell(0, 4, nil, 'SUM(A1:D1)')
       subject.delete_column(0)
