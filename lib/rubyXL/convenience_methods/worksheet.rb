@@ -220,7 +220,7 @@ module RubyXL
         }
       }
 
-      cols.each { |range| range.delete_column(column_index) }
+      cols.delete_column(column_index)
 
       # Update row number of merged cells
       return unless self.merged_cells
