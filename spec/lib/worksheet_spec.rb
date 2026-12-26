@@ -1771,6 +1771,18 @@ describe RubyXL::Worksheet do
       expect(r.min).to eq(6)
       expect(r.max).to eq(8)
     end
+
+    it 'should keep the width and the style of a column in the middle of the range' do
+      subject.change_column_bold(0, true)
+      subject.cols.first.max = 5
+      subject.cols.first.width = 33
+
+      subject.change_column_fill(2, '111111')
+      expect(subject.get_column_width_raw(2)).to eq(33)
+      expect(subject.is_column_bolded(2)).to eq(true)
+      expect(subject.get_column_fill(2)).to eq('111111')
+      expect(subject.get_column_fill(1)).to eq('ffffff')
+    end
   end
 
   describe 'forbidden sheet names' do

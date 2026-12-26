@@ -76,7 +76,7 @@ module RubyXL
 
           old_range.min = col_num + 1
 
-          new_range = RubyXL::ColumnRange.new
+          new_range = old_range.dup
         end
       end
 
