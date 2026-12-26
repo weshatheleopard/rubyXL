@@ -222,7 +222,7 @@ module RubyXL
 
       cols.delete_column(column_index)
 
-      # Update row number of merged cells
+      # Update column number of merged cells
       return unless self.merged_cells
 
       merged_cells.delete_if { |mc|

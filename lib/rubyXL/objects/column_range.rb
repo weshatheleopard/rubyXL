@@ -19,14 +19,16 @@ module RubyXL
 
     def delete_column(col_index)
       col = col_index + 1
+      return true if single_column?.==(col)
       self.min -= 1 if min > col
       self.max -= 1 if max >= col
+      false
     end
 
     def insert_column(col_index)
       col = col_index + 1
       self.min += 1 if min >= col
-      self.max += 1 if max >= col - 1
+      self.max += 1 if max >= col_index
     end
 
     def include?(col_index)
@@ -35,6 +37,10 @@ module RubyXL
 
     def self.chars2raw(width_in_chars)
       ((width_in_chars + (5.0 / RubyXL::Font::MAX_DIGIT_WIDTH)) * 256).to_i / 256.0
+    end
+
+    def single_column?
+      (min == max) ? min : nil
     end
 
     DEFAULT_WIDTH = 8
@@ -88,8 +94,7 @@ module RubyXL
     end
 
     def delete_column(col_index)
-      self.each { |range| range.delete_column(col_index) }
-      self.reject! { |range| range.max < range.min } # The deleted column had a range of its own
+      self.reject! { |range| range.delete_column(col_index) }
     end
 
     def before_write_xml
