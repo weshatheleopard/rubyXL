@@ -93,6 +93,15 @@ describe RubyXL::Reference do
     it 'should take named parameters' do
       expect(RubyXL::Reference.new(row_from: 44, row_to: 33, col_from: 22, col_to: 11).to_s).to eq('W45:L34')
     end
+
+    it 'should default an unbounded column range to the last valid Excel column (XFD)' do
+      # When the columns are left unspecified, Reference falls back to COL_MAX.
+      # Excel's last column is XFD (zero-based index 16383); anything past it
+      # (e.g. "XFN") is not a valid Excel reference.
+      ref = RubyXL::Reference.new(5, 5, nil, nil)
+      expect(RubyXL::Reference.ind2ref(0, RubyXL::Reference::COL_MAX)).to eq('XFD1')
+      expect(ref.to_s).to eq('A6:XFD6')
+    end
   end
 
   describe '.==' do
