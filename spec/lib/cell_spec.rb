@@ -4,6 +4,8 @@ require 'spec_helper'
 require 'bigdecimal'
 require 'rubyXL/convenience_methods/font'
 require 'rubyXL/convenience_methods/cell'
+require 'rubyXL/convenience_methods/workbook'
+require 'rubyXL/convenience_methods/color'
 
 describe RubyXL::Cell do
   before do
@@ -308,6 +310,40 @@ describe RubyXL::Cell do
       expect(@cell.get_border(:diagonal)).to be_nil
       @cell.change_border(:diagonal, 'thin')
       expect(@cell.get_border(:diagonal)).to eq('thin')
+    end
+  end
+
+  describe '.is_date?' do
+    it 'distinguishes a shared string index from a date serial with the same format' do
+      workbook = RubyXL::Workbook.new
+      sheet = workbook[0]
+      text = sheet.add_cell(0, 0)
+      text.add_shared_string('Section B')
+      date = sheet.add_cell(0, 1, Date.new(2020, 2, 29))
+      [text, date].each { |cell| cell.set_number_format('yyyy-mm-dd') }
+
+      row = RubyXL::Parser.parse_buffer(workbook.stream)[0][0]
+      expect(row[0].value).to eq('Section B')
+      expect(row[0].is_date?).to be(false)
+      expect(row[1].is_date?).to be(true)
+      expect(row[1].value).to eq(Date.new(2020, 2, 29))
+    end
+
+    ['42000', true, false, nil].each do |value|
+      it "does not treat #{value.inspect} as a date just because of the number format" do
+        cell = @worksheet.add_cell(0, 0, value)
+        cell.set_number_format('yyyy-mm-dd')
+        expect(cell.is_date?).to be(false)
+      end
+    end
+
+    it 'recognizes an explicit date without a date format but not a blank cell' do
+      @cell.datatype = RubyXL::DataType::DATE
+      @cell.raw_value = nil
+      expect(@cell.is_date?).to be(false)
+
+      @cell.raw_value = '2020-02-29T12:00:00Z'
+      expect(@cell.is_date?).to be(true)
     end
   end
 
