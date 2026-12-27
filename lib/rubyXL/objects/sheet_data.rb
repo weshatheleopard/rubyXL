@@ -97,7 +97,12 @@ module RubyXL
     end
 
     def is_date?
-      return false unless # Only fully numeric values can be dates
+      return !raw_value.to_s.empty? if datatype == RubyXL::DataType::DATE
+
+      # A shared string index or a boolean can look like a numeric date serial.
+      return false unless datatype.nil? || datatype == RubyXL::DataType::NUMBER
+
+      return false unless # Only fully numeric values can be date serials
         case raw_value
         when Numeric then true
         when String  then raw_value =~ NUMBER_REGEXP
