@@ -34,13 +34,28 @@ module RubyXL
     protected :new_relationship
 
     def add_relationship(obj)
-      return if obj.nil? || !defined?(obj.class::REL_TYPE) || (obj.respond_to?(:empty?) && obj.empty?)
+      return unless defined?(obj.class::REL_TYPE)
+      return if obj.respond_to?(:empty?) && obj.empty?
 
-      relationships << RubyXL::Relationship.new(:id     => "rId#{relationships.size + 1}",
-                                                :type   => obj.class::REL_TYPE,
-                                                :target => obj.xlsx_path.relative_path_from(owner.xlsx_path.dirname))
+      target = obj.xlsx_path.relative_path_from(owner.xlsx_path.dirname)
+      rel = new_relationship(target, obj.class::REL_TYPE)
+      rel.id = yield if block_given?
+      relationships << rel
     end
     protected :add_relationship
+
+    def rebuild_relationships(objects)
+      # External references and pivot caches still point to the IDs read from workbook.xml.
+      # Reserve those IDs even when new parts are written before the original ones.
+      original_ids = (related_files || {}).invert
+      available_ids = (1..).lazy.map { |n| "rId#{n}" }.reject { |id| related_files&.key?(id) }
+
+      self.relationships = []
+      objects.compact.each { |obj|
+        add_relationship(obj) { original_ids.delete(obj) || available_ids.next }
+      }
+    end
+    protected :rebuild_relationships
 
     def find_by_rid(r_id)
       relationships.find { |r| r.id == r_id }
@@ -120,8 +135,7 @@ module RubyXL
         related_objects = owner.related_objects
         related_objects += owner.generic_storage if owner.generic_storage
 
-        self.relationships = []
-        related_objects.compact.each { |f| add_relationship(f) }
+        rebuild_relationships(related_objects)
       end
       super
     end

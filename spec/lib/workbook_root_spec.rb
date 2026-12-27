@@ -39,5 +39,27 @@ describe RubyXL::WorkbookRoot do
         expect(image.data).to eq('PNG')
       }
     end
+
+    it 'keeps external references and pivot caches connected when a sheet is added' do
+      workbook = RubyXL::Workbook.new
+      link = RubyXL::ExternalLinksFile.new(:external_book => RubyXL::ExternalBook.new(:r_id => 'rId1'))
+      cache = RubyXL::PivotCacheDefinitionFile.new(Pathname.new('/xl/pivotCache/pivotCacheDefinition1.xml'),
+                                                   '<pivotCacheDefinition/>')
+      workbook.generic_storage = [ link, cache ]
+      workbook.relationship_container.related_files = { 'rId1' => cache, 'rId3' => link }
+      workbook.external_references = RubyXL::ExternalReferences.new
+      workbook.external_references << RubyXL::ExternalReference.new(:r_id => 'rId3')
+      workbook.pivot_caches = RubyXL::PivotCaches.new
+      workbook.pivot_caches << RubyXL::PivotCache.new(:cache_id => 0, :r_id => 'rId1')
+
+      2.times do |i|
+        workbook.add_worksheet("Added#{i}")
+        workbook = RubyXL::Parser.parse_buffer(workbook.stream.read)
+        rels = workbook.relationship_container
+        expect(rels.related_files[workbook.external_references.first.r_id]).to be_a(RubyXL::ExternalLinksFile)
+        expect(rels.related_files[workbook.pivot_caches.first.r_id]).to be_a(RubyXL::PivotCacheDefinitionFile)
+        expect(rels.relationships.map(&:id).uniq.size).to eq(rels.relationships.size)
+      end
+    end
   end
 end
