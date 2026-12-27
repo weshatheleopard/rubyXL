@@ -49,7 +49,7 @@ describe RubyXL::Worksheet do
       expect(subject[0][5].fill_color).to eq('111111')
     end
 
-    it 'should cause error if a negative argument is passed in' do
+    it 'throws an error if a negative argument is given' do
       expect {
         subject.change_row_fill(-1, '111111')
       }.to raise_error(ArgumentError)
@@ -70,13 +70,13 @@ describe RubyXL::Worksheet do
       expect(subject[0][5].font_name).to eq('Arial')
     end
 
-    it 'should cause error if a negative argument is passed in' do
+    it 'throws an error if a negative argument is given' do
       expect {
         subject.change_row_font_name(-1, 'Arial')
       }.to raise_error(ArgumentError)
     end
 
-    it 'should create a new row if it did not exist before' do
+    it 'creates a new row if it did not exist before' do
       expect(subject.sheet_data[11]).to be_nil
       subject.change_row_font_name(11, 'Arial')
       expect(subject.sheet_data[11]).to be_a(RubyXL::Row)
@@ -85,25 +85,25 @@ describe RubyXL::Worksheet do
   end
 
   describe '.change_row_font_size' do
-    it 'should make row and cell font sizes equal font number passed' do
+    it 'makes row and cell font sizes equal the value given' do
       subject.change_row_font_size(0, 20)
       expect(subject.get_row_font_size(0)).to eq(20)
       expect(subject[0][5].font_size).to eq(20)
     end
 
-    it 'should cause an error if a string passed' do
+    it 'causes an error if a string is given' do
       expect {
         subject.change_row_font_size(0, '20')
       }.to raise_error(ArgumentError)
     end
 
-    it 'should cause error if a negative argument is passed in' do
+    it 'cause an error if a negative argument is given' do
       expect {
         subject.change_row_font_size(-1, 20)
       }.to raise_error(ArgumentError)
     end
 
-    it 'should create a new row if it did not exist before' do
+    it 'creates a new row if it did not exist before' do
       expect(subject.sheet_data[11]).to be_nil
       subject.change_row_font_size(11, 20)
       expect(subject.sheet_data[11]).to be_a(RubyXL::Row)
@@ -118,25 +118,25 @@ describe RubyXL::Worksheet do
       expect(subject[0][5].font_color).to eq('0f0f0f')
     end
 
-    it 'should raise error if hex color code not passed' do
+    it 'raises an error if hex color code was not given' do
       expect {
         subject.change_row_font_color(0, 'G')
       }.to raise_error(ArgumentError)
     end
 
-    it 'should raise error if hex color code includes # character' do
+    it 'raises an error if hex color code includes a # character' do
       expect {
         subject.change_row_font_color(3, '#FFF000')
       }.to raise_error(ArgumentError)
     end
 
-    it 'should cause error if a negative argument is passed in' do
+    it 'raises an error if a negative argument is given' do
       expect {
         subject.change_row_font_color(-1, '0f0f0f')
       }.to raise_error(ArgumentError)
     end
 
-    it 'should create a new row if it did not exist before' do
+    it 'creates a new row if it did not exist before' do
       expect(subject.sheet_data[11]).to be_nil
       subject.change_row_font_color(11, '0f0f0f')
       expect(subject.sheet_data[11]).to be_a(RubyXL::Row)
@@ -145,19 +145,19 @@ describe RubyXL::Worksheet do
   end
 
   describe '.change_row_italics' do
-    it 'should make row and cell fonts italicized when true is passed' do
+    it 'makes row and cell fonts italicized when true is passed' do
       subject.change_row_italics(0, true)
       expect(subject.is_row_italicized(0)).to eq(true)
       expect(subject[0][5].is_italicized).to eq(true)
     end
 
-    it 'should cause error if a negative argument is passed in' do
+    it 'raises an error if a negative argument is given' do
       expect {
         subject.change_row_italics(-1, false)
       }.to raise_error(ArgumentError)
     end
 
-    it 'should create a new row if it did not exist before' do
+    it 'creates a new row if it did not exist before' do
       expect(subject.sheet_data[11]).to be_nil
       subject.change_row_italics(11, true)
       expect(subject.sheet_data[11]).to be_a(RubyXL::Row)
@@ -172,13 +172,13 @@ describe RubyXL::Worksheet do
       expect(subject[0][5].is_bolded).to eq(true)
     end
 
-    it 'should cause error if a negative argument is passed in' do
+    it 'raises an error if a negative argument is given' do
       expect {
         subject.change_row_bold(-1, false)
       }.to raise_error(ArgumentError)
     end
 
-    it 'should create a new row if it did not exist before' do
+    it 'creates a new row if it did not exist before' do
       expect(subject.sheet_data[11]).to be_nil
       subject.change_row_bold(11, true)
       expect(subject.sheet_data[11]).to be_a(RubyXL::Row)
@@ -695,28 +695,36 @@ describe RubyXL::Worksheet do
     describe 'merged_cells updating' do
       context 'merged cells in the row' do
         # | A1 | B1 | C1 | D1 | E1 |
+        # +----+----+----+----+----+
         # | A2 |    MERGED    | E2 |
+        # +----+----+----+----+----+
         # | A3 | B3 | C3 | D3 | E3 |
         before do
           subject.merge_cells(1, 1, 1, 3)
           expect(subject.merged_cells.size).to eq 1
           expect(subject.merged_cells.first.ref.to_s).to eq 'B2:D2'
         end
+
         it 'should delete merged cell' do
           subject.delete_row(1)
           expect(subject.merged_cells.size).to eq 0
         end
       end
+
       context 'merged vertical two cells' do
         # | A1 | B1     | C1 |
+        # +----+----+---+----+
         # | A2 | MERGED | C2 |
+        # +----+        +----+
         # | A3 |        | C3 |
+        # +----+----+---+----+
         # | A4 | B4     | C4 |
         before do
           subject.merge_cells(1, 1, 2, 1)
           expect(subject.merged_cells.size).to eq 1
           expect(subject.merged_cells.first.ref.to_s).to eq 'B2:B3'
         end
+
         it 'should delete merged cell' do
           subject.delete_row(1)
           expect(subject.merged_cells.size).to eq 0
@@ -725,9 +733,13 @@ describe RubyXL::Worksheet do
 
       context 'merged three or more rows' do
         # | A1 | B1 | C1 | D1 | E1 |
+        # +----+----+----+----+----+
         # | A2 |              | E2 |
+        # +----+              +----+
         # | A3 |    MERGED    | E3 |
+        # +----+              +----+
         # | A4 |              | E4 |
+        # +----+----+----+----+----+
         # | A5 | B5 | C5 | D5 | E5 |
         before do
           subject.merge_cells(1, 1, 3, 3)
@@ -736,8 +748,11 @@ describe RubyXL::Worksheet do
         end
 
         # | A2 |              | E2 |
+        # +----+              +----+
         # | A3 |    MERGED    | E3 |
+        # +----+              +----+
         # | A4 |              | E4 |
+        # +----+----+----+----+----+
         # | A5 | B5 | C5 | D5 | E5 |
         it 'should updates merged cell when delete above the cell' do
           subject.delete_row(0)
@@ -746,8 +761,11 @@ describe RubyXL::Worksheet do
         end
 
         # | A1 | B1 | C1 | D1 | E1 |
-        # | A3 |    MERGED    | E3 |
+        # +----+----+----+----+----+
+        # | A3 |              | E3 |
+        # +----+    MERGED    +----+
         # | A4 |              | E4 |
+        # +----+----+----+----+----+
         # | A5 | B5 | C5 | D5 | E5 |
         it 'should updates merged cell when delete top of the cell' do
           subject.delete_row(1)
@@ -756,8 +774,11 @@ describe RubyXL::Worksheet do
         end
 
         # | A1 | B1 | C1 | D1 | E1 |
-        # | A2 |    MERGED    | E2 |
+        # +----+----+----+----+----+
+        # | A2 |              | E2 |
+        # +----+    MERGED    +----+
         # | A4 |              | E4 |
+        # +----+----+----+----+----+
         # | A5 | B5 | C5 | D5 | E5 |
         it 'should updates merged cell when delete middle of the cell' do
           subject.delete_row(2)
@@ -766,8 +787,11 @@ describe RubyXL::Worksheet do
         end
 
         # | A1 | B1 | C1 | D1 | E1 |
+        # +----+----+----+----+----+
         # | A2 |    MERGED    | E2 |
+        # +----+              +----+
         # | A3 |              | E3 |
+        # +----+----+----+----+----+
         # | A5 | B5 | C5 | D5 | E5 |
         it 'should updates merged cell when delete bottom of the cell' do
           subject.delete_row(3)
@@ -776,8 +800,11 @@ describe RubyXL::Worksheet do
         end
 
         # | A1 | B1 | C1 | D1 | E1 |
+        # +----+----+----+----+----+
         # | A2 |              | E2 |
+        # +----+              +----+
         # | A3 |    MERGED    | E3 |
+        # +----+              +----+
         # | A4 |              | E4 |
         it 'should not updates merged cell when ldelete below the cell' do
           subject.delete_row(4)
@@ -986,94 +1013,132 @@ describe RubyXL::Worksheet do
       }
     end
 
-    describe 'merged_cells updating' do
+    describe 'updating merged_cells' do
       context 'merged cells in the column' do
         # | A1 | B1     | C1 |
+        # +----+--------+----+
         # | A2 |        | C2 |
         # | A3 | MERGED | C3 |
         # | A4 |        | C4 |
+        # +----+--------+----+
         # | A5 | B5     | C5 |
         before do
           subject.merge_cells(1, 1, 3, 1)
           expect(subject.merged_cells.size).to eq 1
           expect(subject.merged_cells.first.ref.to_s).to eq 'B2:B4'
         end
+
         it 'should delete merged cell' do
           subject.delete_column(1)
           expect(subject.merged_cells.size).to eq 0
         end
       end
+
       context 'merged horizontal two cells' do
         # | A1 | B1 | C1 | D1 |
+        # +----+----+----+----+
         # | A2 | MERGED  | D2 |
+        # +----+----+----+----+
         # | A3 | B3 | C3 | D3 |
         before do
           subject.merge_cells(1, 1, 1, 2)
           expect(subject.merged_cells.size).to eq 1
           expect(subject.merged_cells.first.ref.to_s).to eq 'B2:C2'
         end
+
         it 'should delete merged cell' do
           subject.delete_column(1)
           expect(subject.merged_cells.size).to eq 0
         end
       end
-      context 'merged three or more columns' do
+
+      context 'merges three or more columns' do
         # | A1 | B1 | C1 | D1 | E1 |
+        # +----+----+----+----+----+
         # | A2 |              | E2 |
+        # +----+              +----+
         # | A3 |    MERGED    | E3 |
+        # +----+              +----+
         # | A4 |              | E4 |
+        # +----+----+----+----+----+
         # | A5 | B5 | C5 | D5 | E5 |
         before do
           subject.merge_cells(1, 1, 3, 3)
           expect(subject.merged_cells.size).to eq 1
           expect(subject.merged_cells.first.ref.to_s).to eq 'B2:D4'
         end
+
         # | B1 | C1 | D1 | E1 |
+        # +----+----+----+----+
         # |              | E2 |
+        # |              +----+
         # |    MERGED    | E3 |
+        # |              +----+
         # |              | E4 |
+        # +----+----+----+----+
         # | B5 | C5 | D5 | E5 |
-        it 'should updates merged cell when delete before the cell' do
+        it 'updates the merged cell when deleting the column before the merged cell' do
           subject.delete_column(0)
           expect(subject.merged_cells.size).to eq 1
           expect(subject.merged_cells.first.ref.to_s).to eq 'A2:C4'
         end
+
         # | A1 | C1 | D1 | E1 |
+        # +----+----+----+----+
         # | A2 |         | E2 |
+        # +----+         +----+
         # | A3 | MERGED  | E3 |
+        # +----+         +----+
         # | A4 |         | E4 |
+        # +----+----+----+----+
         # | A5 | C5 | D5 | E5 |
-        it 'should updates merged cell when delete left of the cell' do
+        it 'updates the merged cell when deleting the column at the left edge of the merged cell' do
           subject.delete_column(1)
           expect(subject.merged_cells.size).to eq 1
           expect(subject.merged_cells.first.ref.to_s).to eq 'B2:C4'
         end
+
         # | A1 | B1 | D1 | E1 |
+        # +----+----+----+----+
         # | A2 |         | E2 |
+        # +----+         +----+
         # | A3 | MERGED  | E3 |
+        # +----+         +----+
         # | A4 |         | E4 |
+        # +----+----+----+----+
         # | A5 | B5 | D5 | E5 |
-        it 'should updates merged cell when delete center of the cell' do
+        it 'updates the merged cell when deleting the column at at the center of the merged cell' do
           subject.delete_column(2)
           expect(subject.merged_cells.size).to eq 1
           expect(subject.merged_cells.first.ref.to_s).to eq 'B2:C4'
         end
+
         # | A1 | B1 | C1 | E1 |
+        # +----+----+----+----+
         # | A2 |         | E2 |
+        # +----+         +----+
         # | A3 | MERGED  | E3 |
+        # +----+         +----+
         # | A4 |         | E4 |
+        # +----+----+----+----+
         # | A5 | B5 | C5 | E5 |
-        it 'should updates merged cell when delete right of the cell' do
+
+        it 'updates the merged cell when deleting the column at the right edge of the merged cell' do
           subject.delete_column(3)
           expect(subject.merged_cells.size).to eq 1
           expect(subject.merged_cells.first.ref.to_s).to eq 'B2:C4'
         end
+
         # | A1 | B1 | C1 | D1 |
+        # +----+----+----+----+
         # | A2 |              |
+        # +----+              |
         # | A3 |    MERGED    |
+        # +----+              |
         # | A4 |              |
+        # +----+----+----+----+
         # | A5 | B5 | C5 | D5 |
-        it 'should not updates merged cell when delete after the cell' do
+        it 'does not update the merged cell when deleting the column to the right if the merged cell' do
           subject.delete_column(4)
           expect(subject.merged_cells.size).to eq 1
           expect(subject.merged_cells.first.ref.to_s).to eq 'B2:D4'
@@ -1126,13 +1191,13 @@ describe RubyXL::Worksheet do
       }
     end
 
-    it 'should cause error if a negative argument is passed in' do
+    it 'cause an error if a negative argument is passed in' do
       expect {
         subject.insert_column(-1)
       }.to raise_error(ArgumentError)
     end
 
-    it 'should properly reindex the cells' do
+    it 'properly reindexes the cells' do
       subject.sheet_data.rows.each_with_index { |row, r|
         if (r == SKIP_ROW_COL) then
           expect(row).to be_nil
@@ -1149,10 +1214,13 @@ describe RubyXL::Worksheet do
       }
     end
 
-    describe 'merged_cells updating' do
+    describe 'merged_cells update' do
       # | A1 | B1 | C1 | D1 |
+      # +----+----+----+----+
       # | A2 | MERGED  | D2 |
+      # +----+         +----+
       # | A3 |         | D3 |
+      # +----+----+----+----+
       # | A4 | B4 | C4 | D4 |
       before do
         subject.merge_cells(1, 1, 2, 2)
@@ -1161,37 +1229,46 @@ describe RubyXL::Worksheet do
       end
 
       # | A1 |    | B1 | C1 | D1 |
+      # +----+    +----+----+----+
       # | A2 |    | MERGED  | D2 |
+      # +----+    |         +----+
       # | A3 |    |         | D3 |
+      # +----+    +----+----+----+
       # | A4 |    | B4 | C4 | D4 |
-      it 'should updates merged cell when insert before the cell' do
+      it 'updates the merged cell when inserting a column to the left from the cell' do
         subject.insert_column(1)
         expect(subject.merged_cells.size).to eq 1
         expect(subject.merged_cells.first.ref.to_s).to eq 'C2:D3'
       end
 
       # | A1 | B1 |    | C1 | D1 |
+      # +----+----+----+----+----+
       # | A2 |    MERGED    | D2 |
+      # +----+              +----+
       # | A3 |              | D3 |
+      # +----+----+----+----+----+
       # | A4 | B4 |    | C4 | D4 |
-      it 'should updates merged cell when insert into the cell' do
+      it 'updates the merged cell when inserting a column into the cell' do
         subject.insert_column(2)
         expect(subject.merged_cells.size).to eq 1
         expect(subject.merged_cells.first.ref.to_s).to eq 'B2:D3'
       end
 
       # | A1 | B1 | C1 |    | D1 |
+      # +----+----+----+    +----+
       # | A2 | MERGED  |    | D2 |
+      # +----+         |    +----+
       # | A3 |         |    | D3 |
+      # +----+----+----+    +----+
       # | A4 | B4 | C4 |    | D4 |
-      it 'should not updates merged cell when insert after the cell' do
+      it 'does not update the merged cell when inserting a column to the right from the cell' do
         subject.insert_column(3)
         expect(subject.merged_cells.size).to eq 1
         expect(subject.merged_cells.first.ref.to_s).to eq 'B2:C3'
       end
     end
 
-    it 'should not make empty merged_cells when a worksheet does not have a merged cell' do
+    it 'does not add new empty merged_cells when a worksheet does not have a merged cell' do
       # If a worksheet has empty merged_cells, the xlsx file has an XML error and has to repair.
       subject.insert_column(0)
       expect(subject.merged_cells).to be_nil
@@ -1703,8 +1780,8 @@ describe RubyXL::Worksheet do
     end
   end
 
-  describe '@column_range' do
-    it 'should properly handle range addition and modification' do
+  describe '#column_range' do
+    it 'properly handles range addition and modification' do
       # Ranges should be empty for brand new worskeet
       expect(subject.cols.size).to eq(0)
 
@@ -1771,27 +1848,124 @@ describe RubyXL::Worksheet do
       expect(r.min).to eq(6)
       expect(r.max).to eq(8)
     end
+
+    it 'keeps the width and the style of a column in the middle of the range' do
+      subject.change_column_bold(0, true)
+      subject.cols.first.max = 5
+      subject.cols.first.width = 33
+
+      subject.change_column_fill(2, '111111')
+      expect(subject.get_column_width_raw(2)).to eq(33)
+      expect(subject.is_column_bolded(2)).to eq(true)
+      expect(subject.get_column_fill(2)).to eq('111111')
+      expect(subject.get_column_fill(1)).to eq('ffffff')
+    end
+
+    context '#get_range' do
+      before do
+        subject.cols.clear
+        subject.cols << RubyXL::ColumnRange.new(:min => 3, :max => 5, :width => 33) # Note that this is raw width
+      end
+
+      it 'creates a new ColumnRange when requesed column is far to the left of existing ColumnRange' do
+        expect { subject.cols.get_range(0) }.to change { subject.cols.size }.from(1).to(2)
+        expect(subject.cols.locate_range(0).width).to eq(8.7109375)
+        expect(subject.cols.locate_range(1)).to be_nil
+        expect(subject.cols.locate_range(2).width).to eq(33)
+        expect(subject.cols.locate_range(3).width).to eq(33)
+        expect(subject.cols.locate_range(4).width).to eq(33)
+        expect(subject.cols.locate_range(5)).to be_nil
+        expect(subject.cols.locate_range(6)).to be_nil
+      end
+
+      it 'creates a new ColumnRange when requesed column is next to the left of existing ColumnRange' do
+        expect { subject.cols.get_range(1) }.to change { subject.cols.size }.from(1).to(2)
+        expect(subject.cols.locate_range(0)).to be_nil
+        expect(subject.cols.locate_range(1).width).to eq(8.7109375)
+        expect(subject.cols.locate_range(2).width).to eq(33)
+        expect(subject.cols.locate_range(3).width).to eq(33)
+        expect(subject.cols.locate_range(4).width).to eq(33)
+        expect(subject.cols.locate_range(5)).to be_nil
+        expect(subject.cols.locate_range(6)).to be_nil
+      end
+
+      it 'splits out a new ColumnRange when requesed column is the first column of existing ColumnRange, and update the latter' do
+        expect { subject.cols.get_range(2).width = 22 }.to change { subject.cols.size }.from(1).to(2)
+        expect(subject.cols.locate_range(0)).to be_nil
+        expect(subject.cols.locate_range(1)).to be_nil
+        expect(subject.cols.locate_range(2).width).to eq(22)
+        expect(subject.cols.locate_range(3).width).to eq(33)
+        expect(subject.cols.locate_range(4).width).to eq(33)
+        expect(subject.cols.locate_range(5)).to be_nil
+        expect(subject.cols.locate_range(6)).to be_nil
+      end
+
+      it 'splits out a new ColumnRange when requesed column is the last column of existing ColumnRange, and split the latter into two' do
+        expect { subject.cols.get_range(3).width = 22 }.to change { subject.cols.size }.from(1).to(3)
+        expect(subject.cols.locate_range(0)).to be_nil
+        expect(subject.cols.locate_range(1)).to be_nil
+        expect(subject.cols.locate_range(2).width).to eq(33)
+        expect(subject.cols.locate_range(3).width).to eq(22)
+        expect(subject.cols.locate_range(4).width).to eq(33)
+        expect(subject.cols.locate_range(5)).to be_nil
+        expect(subject.cols.locate_range(6)).to be_nil
+      end
+
+      it 'splits out a new ColumnRange when requesed column is the last column of existing ColumnRange, and update the latter' do
+        expect { subject.cols.get_range(4).width = 22 }.to change { subject.cols.size }.from(1).to(2)
+        expect(subject.cols.locate_range(0)).to be_nil
+        expect(subject.cols.locate_range(1)).to be_nil
+        expect(subject.cols.locate_range(2).width).to eq(33)
+        expect(subject.cols.locate_range(3).width).to eq(33)
+        expect(subject.cols.locate_range(4).width).to eq(22)
+        expect(subject.cols.locate_range(5)).to be_nil
+        expect(subject.cols.locate_range(6)).to be_nil
+      end
+
+      it 'creates a new ColumnRange when requesed column is immediately to the right of existing ColumnRange' do
+        expect { subject.cols.get_range(5) }.to change { subject.cols.size }.from(1).to(2)
+        expect(subject.cols.locate_range(0)).to be_nil
+        expect(subject.cols.locate_range(1)).to be_nil
+        expect(subject.cols.locate_range(2).width).to eq(33)
+        expect(subject.cols.locate_range(3).width).to eq(33)
+        expect(subject.cols.locate_range(4).width).to eq(33)
+        expect(subject.cols.locate_range(5).width).to eq(8.7109375)
+        expect(subject.cols.locate_range(6)).to be_nil
+      end
+
+      it 'cretes a new ColumnRange when requesed column is far to the right of existing ColumnRange' do
+        expect { subject.cols.get_range(6) }.to change { subject.cols.size }.from(1).to(2)
+        expect(subject.cols.locate_range(0)).to be_nil
+        expect(subject.cols.locate_range(1)).to be_nil
+        expect(subject.cols.locate_range(2).width).to eq(33)
+        expect(subject.cols.locate_range(3).width).to eq(33)
+        expect(subject.cols.locate_range(4).width).to eq(33)
+        expect(subject.cols.locate_range(5)).to be_nil
+        expect(subject.cols.locate_range(6).width).to eq(8.7109375)
+      end
+
+    end
   end
 
   describe 'forbidden sheet names' do
-    it 'should stream a workbook successfully' do
+    it 'streams the workbook successfully' do
       subject.sheet_name = 'Test Name'
       subject.workbook.stream
     end
 
-    it 'should throw an error when forbidden characters are used in the sheet name' do
+    it 'throws an error when forbidden characters are used in the sheet name' do
       subject.sheet_name = 'Some [Special] Name'
       expect { subject.workbook.stream }.to raise_error(RuntimeError)
     end
 
-    it 'should throw an error when forbidden name is used' do
+    it 'throws an error when forbidden name is used' do
       subject.sheet_name = 'History'
       expect { subject.workbook.stream }.to raise_error(RuntimeError)
     end
   end
 
   describe 'merged cells' do
-    it 'should throw an error when merged cells intersect' do
+    it 'throws an error when merged cells intersect' do
       expect {
         subject.merge_cells('Z15:Z18')
         subject.merge_cells('Z16:Z20')
