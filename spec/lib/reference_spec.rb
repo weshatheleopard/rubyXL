@@ -104,7 +104,117 @@ describe RubyXL::Reference do
     end
   end
 
-  describe '.==' do
+  describe '.parse' do
+    it 'parses variety of reference strings correctly' do
+      { 'A1' => { 
+          :col1 => 'A',
+          :col1_abs => false,
+          :row1 => '1',
+          :row1_abs => false
+        },
+        '$A$1' => {
+          :col1 => 'A',
+          :col1_abs => true,
+          :row1 => '1',
+          :row1_abs => true
+        },
+        'A:XFD' => {
+          :col1 => 'A',
+          :col1_abs => false,
+          :col2 => 'XFD',
+          :col2_abs => false
+        },
+        '$A:$XFD' => {
+          :col1 => 'A',
+          :col1_abs => true,
+          :col2 => 'XFD',
+          :col2_abs => true
+        },
+        '1:1048576' => {
+          :row1 => '1',
+          :row1_abs => false,
+          :row2 => '1048576',
+          :row2_abs => false
+        },
+        '$1:$1048576' => {
+          :row1 => '1',
+          :row1_abs => true,
+          :row2 => '1048576',
+          :row2_abs => true
+        },
+        'A1:XFD1048576' => {
+          :col1 => 'A',
+          :col1_abs => false,
+          :row1 => '1',
+          :row1_abs => false,
+          :col2 => 'XFD',
+          :col2_abs => false,
+          :row2 => '1048576',
+          :row2_abs => false
+        },
+        '$A$1:$XFD$1048576' => {
+          :col1 => 'A',
+          :col1_abs => true,
+          :row1 => '1',
+          :row1_abs => true,
+          :col2 => 'XFD',
+          :col2_abs => true,
+          :row2 => '1048576',
+          :row2_abs => true
+        },
+        'TestSheet!$A$1:$XFD$1048576' => {
+          :sheet => "TestSheet",
+          :col1 => 'A',
+          :col1_abs => true,
+          :row1 => '1',
+          :row1_abs => true,
+          :col2 => 'XFD',
+          :col2_abs => true,
+          :row2 => '1048576',
+          :row2_abs => true
+        },
+        "'Test Sheet'!$A$1:$XFD$1048576" => {
+          :sheet => "Test Sheet",
+          :col1 => 'A',
+          :col1_abs => true,
+          :row1 => '1',
+          :row1_abs => true,
+          :col2 => 'XFD',
+          :col2_abs => true,
+          :row2 => '1048576',
+          :row2_abs => true
+        },
+        "FirstSheet:LastSheet!$A$1:$XFD$1048576" => {
+          :sheet => "FirstSheet",
+          :sheet_end => "LastSheet",
+          :col1 => 'A',
+          :col1_abs => true,
+          :row1 => '1',
+          :row1_abs => true,
+          :col2 => 'XFD',
+          :col2_abs => true,
+          :row2 => '1048576',
+          :row2_abs => true
+        },
+        "'First Sheet:Last Sheet'!$A$1:$XFD$1048576" => {
+          :sheet => "First Sheet",
+          :sheet_end => "Last Sheet",
+          :col1 => 'A',
+          :col1_abs => true,
+          :row1 => '1',
+          :row1_abs => true,
+          :col2 => 'XFD',
+          :col2_abs => true,
+          :row2 => '1048576',
+          :row2_abs => true
+        }
+      }.each_pair { |test_str, result|
+        expect(RubyXL::Reference.parse(test_str)).to include(result)
+      }
+    end
+  end
+
+  describe '#==' do
     it 'compares references correctly' do
       ref1_2__1 = RubyXL::Reference.new(1, 2)
       ref1_2__2 = RubyXL::Reference.new(1, 2)

@@ -1,7 +1,8 @@
 require_relative 'ooxml_object'
 
 module RubyXL
-  class Reference
+  class Reference # https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oi29500/044c2ba4-098b-4b15-b960-3f7f972665df
+
     ROW_MAX = 1024 * 1024
     COL_MAX = 16383
 
@@ -44,6 +45,43 @@ module RubyXL
       @last_row = row_to || row_from || ROW_MAX
       @first_col = col_from || 0
       @last_col = col_to || col_from || COL_MAX
+    end
+
+    COL_REGEXP = /[A-W][A-Z][A-Z]|X[A-E][A-Z]|XF[A-D]|[A-Z][A-Z]|[A-Z]/i
+    ROW_REGEXP = /1?\d?\d?\d?\d?\d?\d?/
+    QUOTED_SHEET_NAME_REGEXP = /(?!')(?:''|[^'*\[\]\\:\/?\x00\x03\r\n])+(?<!')/
+    SHEET_NAME_REGEXP = /[\p{L}\p{M}\p{N}_.]+/
+
+    def self.parse(str)
+      full_regexp = %r{
+        \A
+        (?:
+        # Sheet(s) reference
+          (?:
+            '(?<sheet>#{QUOTED_SHEET_NAME_REGEXP})(?: : (?<sheet_end>#{QUOTED_SHEET_NAME_REGEXP}) )?'
+          |
+            (?<sheet>#{SHEET_NAME_REGEXP})(?: : (?<sheet_end>#{SHEET_NAME_REGEXP}) )?
+          )
+          !
+        )?
+        # Cell(s) reference
+        (?:
+           # Single (or start) cell
+           (?<col1_abs>\$)?(?<col1>#{COL_REGEXP}) (?<row1_abs>\$)?(?<row1>#{ROW_REGEXP})
+           # End cell
+           (?: : (?<col2_abs>\$)?(?<col2>#{COL_REGEXP}) (?<row2_abs>\$)?(?<row2>#{ROW_REGEXP}) )?
+        | # Entire columns
+           (?<col1_abs>\$)?(?<col1>#{COL_REGEXP}) : (?<col2_abs>\$)?(?<col2>#{COL_REGEXP})
+        | # Entire rows
+           (?<row1_abs>\$)?(?<row1>#{ROW_REGEXP}) : (?<row2_abs>\$)?(?<row2>#{ROW_REGEXP})
+        )
+      \Z
+      }x
+      m = str.match(full_regexp)
+      return {} if m.nil?
+      params = m.named_captures.transform_keys(&:to_sym)
+      [:col1_abs, :col2_abs, :row1_abs, :row2_abs].each { |k| params[k] = !params[k].nil? }
+      params
     end
 
     def row_range
