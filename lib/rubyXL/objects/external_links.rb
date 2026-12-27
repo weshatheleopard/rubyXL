@@ -63,15 +63,19 @@ module RubyXL
   class AlternateUrls < OOXMLObject
     define_attribute(:absoluteUrl, :string, :required => false)
     define_attribute(:relativeUrl, :string, :required => false)
+    define_attribute(:driveId, :string)
+    define_attribute(:itemId, :string)
+    define_child_node(RubyXL::RID, :node_name => :'xxl21:absoluteUrl')
+    define_child_node(RubyXL::RID, :node_name => :'xxl21:relativeUrl')
     define_element_name 'xxl21:alternateUrls'
   end
 
   # http://www.datypic.com/sc/ooxml/e-ssml_externalBook-1.html
   class ExternalBook < OOXMLObject
+    define_child_node(RubyXL::AlternateUrls)
     define_child_node(RubyXL::SheetNames)
     define_child_node(RubyXL::DefinedNamesExt)
     define_child_node(RubyXL::SheetDataSet)
-    define_child_node(RubyXL::AlternateUrls)
     define_relationship(:required => true)
     define_element_name 'externalBook'
   end
@@ -103,14 +107,28 @@ module RubyXL
     CONTENT_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.externalLink+xml'
     REL_TYPE     = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/externalLink'
 
+    EXT_LINKS_NS = 'http://schemas.microsoft.com/office/spreadsheetml/2021/extlinks2021'
+
     include RubyXL::RelationshipSupport
+
+    define_attribute(:'mc:Ignorable', :string)
     define_child_node(RubyXL::ExternalBook)
     define_child_node(RubyXL::OleLink)
 
     define_element_name 'externalLink'
     set_namespaces('http://schemas.openxmlformats.org/spreadsheetml/2006/main'           => nil,
                    'http://schemas.openxmlformats.org/markup-compatibility/2006'         => 'mc',
-                   'http://schemas.openxmlformats.org/officeDocument/2006/relationships' => 'r')
+                   'http://schemas.openxmlformats.org/officeDocument/2006/relationships' => 'r',
+                   EXT_LINKS_NS                                                          => 'xxl21')
+
+    def before_write_xml
+      # The writer uses xxl21 even if the source used another prefix for alternateUrls.
+      prefix = local_namespaces&.[](EXT_LINKS_NS)
+      if prefix && prefix != 'xxl21' && mc_ignorable then
+        self.mc_ignorable = mc_ignorable.split.map { |name| name == prefix ? 'xxl21' : name }.join(' ')
+      end
+      super
+    end
 
     def xlsx_path
       ROOT.join('xl', 'externalLinks', "externalLink#{file_index}.xml")
