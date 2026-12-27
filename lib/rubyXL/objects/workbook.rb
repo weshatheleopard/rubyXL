@@ -321,7 +321,7 @@ module RubyXL
     include RubyXL::RelationshipSupport
 
     def content_type
-      content_type_name = 'CONTENT_TYPE'
+      content_type_name = +'CONTENT_TYPE'
       content_type_name << '_TEMPLATE' if is_template
       content_type_name << '_WITH_MACROS' if macros
       self.class.const_get(content_type_name)

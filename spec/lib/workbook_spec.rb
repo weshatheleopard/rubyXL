@@ -171,6 +171,41 @@ describe RubyXL::Workbook do
     end
   end
 
+  describe '.content_type' do
+    it 'should return the content type of a regular workbook' do
+      expect(RubyXL::Workbook.new.content_type).to eq(RubyXL::Workbook::CONTENT_TYPE)
+    end
+
+    it 'should return the content type of a template' do
+      workbook = RubyXL::Workbook.new
+      workbook.is_template = true
+      expect(workbook.content_type).to eq(RubyXL::Workbook::CONTENT_TYPE_TEMPLATE)
+    end
+
+    it 'should return the content type of a workbook with macros' do
+      workbook = RubyXL::Workbook.new
+      workbook.macros = RubyXL::MacrosFile.new(RubyXL::OOXMLTopLevelObject::ROOT.join('xl', 'vbaProject.bin'), 'macros')
+      expect(workbook.content_type).to eq(RubyXL::Workbook::CONTENT_TYPE_WITH_MACROS)
+    end
+
+    it 'should return the content type of a template with macros' do
+      workbook = RubyXL::Workbook.new
+      workbook.is_template = true
+      workbook.macros = RubyXL::MacrosFile.new(RubyXL::OOXMLTopLevelObject::ROOT.join('xl', 'vbaProject.bin'), 'macros')
+      expect(workbook.content_type).to eq(RubyXL::Workbook::CONTENT_TYPE_TEMPLATE_WITH_MACROS)
+    end
+
+    it 'should write a workbook with macros' do
+      workbook = RubyXL::Workbook.new
+      workbook.macros = RubyXL::MacrosFile.new(RubyXL::OOXMLTopLevelObject::ROOT.join('xl', 'vbaProject.bin'), 'macros')
+
+      Zip::File.open_buffer(workbook.stream) { |zf|
+        expect(zf.read('[Content_Types].xml')).to include(RubyXL::Workbook::CONTENT_TYPE_WITH_MACROS)
+        expect(zf.read('xl/vbaProject.bin')).to eq('macros')
+      }
+    end
+  end
+
   describe '.collect_related_objects' do
     it 'should not save shared strings if there are none' do
       wb = RubyXL::Workbook.new
