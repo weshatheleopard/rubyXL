@@ -50,25 +50,27 @@ module RubyXL
     COL_REGEXP = /[A-W][A-Z][A-Z]|X[A-E][A-Z]|XF[A-D]|[A-Z][A-Z]|[A-Z]/i
     ROW_REGEXP = /1?\d?\d?\d?\d?\d?\d?/
     QUOTED_SHEET_NAME_REGEXP = /(?!')(?:''|[^'*\[\]\\:\/?\x00\x03\r\n])+(?<!')/
-    SHEET_NAME_REGEXP = /[\p{L}\p{M}\p{N}_.]+/
+    UNQUOTED_SHEET_NAME_REGEXP = /[\p{L}\p{M}\p{N}_.]+/
+    WORKBOOK_NAME_REGEXP = /\[(?<filename>(?:''|[^\[\]'\\\/\r\n]+))\]/
+    FILEPATH_REGEXP = /(?<filepath>(?:''|[^\[\]'\r\n])*[\\\/])?/
 
     def self.parse(str)
       full_regexp = %r{
         \A
         (?:
-        # Sheet(s) reference
           (?:
-            '(?<sheet>#{QUOTED_SHEET_NAME_REGEXP})(?: : (?<sheet_end>#{QUOTED_SHEET_NAME_REGEXP}) )?'
+            '
+            (?:(?:#{FILEPATH_REGEXP})?#{WORKBOOK_NAME_REGEXP})?
+            (?<sheet>#{QUOTED_SHEET_NAME_REGEXP})(?: : (?<sheet_end>#{QUOTED_SHEET_NAME_REGEXP}) )?
+            '
           |
-            (?<sheet>#{SHEET_NAME_REGEXP})(?: : (?<sheet_end>#{SHEET_NAME_REGEXP}) )?
+            (?:(?:#{FILEPATH_REGEXP})?#{WORKBOOK_NAME_REGEXP})?
+            (?<sheet>#{UNQUOTED_SHEET_NAME_REGEXP})(?: : (?<sheet_end>#{UNQUOTED_SHEET_NAME_REGEXP}) )?
           )
           !
         )?
-        # Cell(s) reference
         (?:
-           # Single (or start) cell
            (?<col1_abs>\$)?(?<col1>#{COL_REGEXP}) (?<row1_abs>\$)?(?<row1>#{ROW_REGEXP})
-           # End cell
            (?: : (?<col2_abs>\$)?(?<col2>#{COL_REGEXP}) (?<row2_abs>\$)?(?<row2>#{ROW_REGEXP}) )?
         | # Entire columns
            (?<col1_abs>\$)?(?<col1>#{COL_REGEXP}) : (?<col2_abs>\$)?(?<col2>#{COL_REGEXP})
@@ -79,9 +81,7 @@ module RubyXL
       }x
       m = str.match(full_regexp)
       return {} if m.nil?
-      params = m.named_captures.transform_keys(&:to_sym)
-      [:col1_abs, :col2_abs, :row1_abs, :row2_abs].each { |k| params[k] = !params[k].nil? }
-      params
+      m.named_captures.transform_keys(&:to_sym)
     end
 
     def row_range
