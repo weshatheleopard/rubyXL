@@ -226,7 +226,7 @@ describe RubyXL::Reference do
           row2_abs: '$',
         }
       }.each_pair { |test_str, result|
-        expect(RubyXL::Reference.parse(test_str).reject { |_, v| v.nil? || v == '' }).to eq(result)
+        expect(RubyXL::Reference.str2parts(test_str).reject { |_, v| v.nil? || v == '' }).to eq(result)
       }
     end
   end

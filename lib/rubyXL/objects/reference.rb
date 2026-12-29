@@ -26,16 +26,15 @@ module RubyXL
         when Hash then
           row_from, row_to, col_from, col_to = params.first.fetch_values(:row_from, :row_to, :col_from, :col_to)
         when String then
-          str = params.first
-          match_data = str.match(/^('(?<sheet_name1>[^']+)'|(?<sheet_name2>[^']+))!/)
-          if match_data then
-            @sheet_name = match_data['sheet_name1'] || match_data['sheet_name2']
-            str = str[match_data[0].size..]
-          end
+          params = RubyXL::Reference.str2parts(params.first)
 
-          from, to = str.split(':')
-          row_from, col_from, @row_from_absolute, @col_from_absolute = self.class.ref2ind(from)
-          row_to, col_to, @row_to_absolute, @col_to_absolute = self.class.ref2ind(to) unless to.nil?
+          @sheet_name, @row_from_absolute, @row_to_absolute, @col_from_absolute, @col_to_absolute =
+            params.fetch_values(:sheet, :row1_abs, :row2_abs, :col1_abs, :col2_abs){nil}
+
+          row_from = params[:row1]&.to_i&.- 1
+          row_to = params[:row2]&.to_i&.- 1
+          col_from = RubyXL::Reference.colref2ind(params[:col1]) || -1
+          col_to = RubyXL::Reference.colref2ind(params[:col2])
         else
           raise(ArgumentError, "Invalid value for #{self.class}: #{params[0].inspect}") unless params[0].is_a?(String)
         end
@@ -49,12 +48,16 @@ module RubyXL
 
     COL_REGEXP = /[A-W][A-Z][A-Z]|X[A-E][A-Z]|XF[A-D]|[A-Z][A-Z]|[A-Z]/i
     ROW_REGEXP = /1?\d?\d?\d?\d?\d?\d?/
-    QUOTED_SHEET_NAME_REGEXP = /(?!')(?:''|[^'*\[\]\\:\/?\x00\x03\r\n])+(?<!')/
-    UNQUOTED_SHEET_NAME_REGEXP = /[\p{L}\p{M}\p{N}_.]+/
+    # https://learn.microsoft.com/en-us/openspecs/office_standards/ms-xlsx/3d025add-118d-4413-9856-ab65712ec1b0 :
+    # sheet-name-base-character = character ; MUST NOT be ', *, [, ], \, :, /, ?, or Unicode character 'END OF TEXT'
+    QUOTED_SHEET_NAME_REGEXP = /(?!')(?:''|[^'*\[\]\\:\/?\x03])+(?<!')/
+    # sheet-name-character = character ; MUST NOT be an operator, ', [, ], \, or ?
+    # operator = ":" / comma / space / "^" / "*" / "/" / "+" / "-" / "&" / "=" / "<>" / "<" / "<=" / ">" / ">=" / "%"
+    UNQUOTED_SHEET_NAME_REGEXP = /[^:, ^*\/&=<>%\[\]\\?+-]+/
     WORKBOOK_NAME_REGEXP = /\[(?<filename>(?:''|[^\[\]'\\\/\r\n]+))\]/
     FILEPATH_REGEXP = /(?<filepath>(?:''|[^\[\]'\r\n])*[\\\/])?/
 
-    def self.parse(str)
+    def self.str2parts(str)
       full_regexp = %r{
         \A
         (?:
@@ -181,9 +184,14 @@ module RubyXL
       matchdata = str.match(/\A(?<cabs>\$?)(?<col>[A-Z]+)(?<rabs>\$?)(?<row>\d+)\Z/)
       return [ -1, -1 ] unless matchdata
       [  matchdata['row'].to_i - 1,
-         matchdata['col'].each_byte.inject(0) { |col, chr| (col * 26) + (chr - 64) } - 1,
+         self.colref2ind(matchdata['col']) || - 1,
          !matchdata['rabs'].empty?,
          !matchdata['cabs'].empty? ]
+    end
+
+    def self.colref2ind(colref)
+      return nil if colref.nil?
+      colref.each_byte.inject(0) { |col, chr| (col * 26) + (chr - 64) } - 1
     end
   end
 
