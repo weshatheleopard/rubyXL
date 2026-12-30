@@ -1402,6 +1402,12 @@ describe RubyXL::Worksheet do
       }
     end
 
+    it 'should not make rows longer if there is nothing to shift up' do
+      sizes = subject.sheet_data.rows.collect { |row| row && row.cells.size }
+      subject.delete_cell(0, 100, :up)
+      expect(subject.sheet_data.rows.collect { |row| row && row.cells.size }).to eq(sizes)
+    end
+
     it 'should cause en error if an argument other than :left, :up, or nil is specified for shift' do
       expect {
         subject.delete_cell(0, 0, :down)

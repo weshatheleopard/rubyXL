@@ -57,7 +57,8 @@ module RubyXL
       old_row = sheet_data.rows[row_from]
       cell = old_row && old_row.cells[column_index]
       new_row = sheet_data.rows[row_to]
-      return if new_row.nil? && cell.nil?
+      # Don't add a row or make one longer just to store a blank
+      return if cell.nil? && (new_row.nil? || new_row.cells[column_index].nil?)
 
       (new_row || add_row(row_to)).cells[column_index] = cell
       cell.row = row_to if cell
