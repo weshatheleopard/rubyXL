@@ -1315,6 +1315,23 @@ describe RubyXL::Worksheet do
       expect(subject[1][0].value).to eq('0:0')
     end
 
+    it 'should only move cells of the affected column if :down is specified' do
+      subject.insert_cell(1, 0, 'test', nil, :down)
+
+      column = subject.sheet_data.rows.collect { |row| row && row[0] && row[0].value }
+      expect(column).to eq(['0:0', 'test', '0:1', '0:2', nil, '0:4', '0:5', '0:6', '0:7', '0:8', '0:9', '0:10'])
+
+      next_column = subject.sheet_data.rows.collect { |row| row && row[1] && row[1].value }
+      expect(next_column).to eq(['1:0', '1:1', '1:2', nil, '1:4', '1:5', '1:6', '1:7', '1:8', '1:9', '1:10', nil])
+    end
+
+    it 'should update cell indices if :down is specified' do
+      subject.insert_cell(1, 0, 'test', nil, :down)
+      subject.sheet_data.rows.each_with_index { |row, r|
+        row&.cells&.each { |cell| expect(cell.row).to eq(r) if cell }
+      }
+    end
+
     it 'should cause error if shift argument is specified which is not :right or :down' do
       expect {
         subject.insert_cell(0, 0, 'test', nil, :up)
@@ -1366,6 +1383,23 @@ describe RubyXL::Worksheet do
     it 'should shift cells below the deleted cell up if :up is specified' do
       subject.delete_cell(0, 0, :up)
       expect(subject[0][0].value).to eq('0:1')
+    end
+
+    it 'should only move cells of the affected column if :up is specified' do
+      subject.delete_cell(1, 0, :up)
+
+      column = subject.sheet_data.rows.collect { |row| row && row[0] && row[0].value }
+      expect(column).to eq(['0:0', '0:2', nil, '0:4', '0:5', '0:6', '0:7', '0:8', '0:9', '0:10', nil])
+
+      next_column = subject.sheet_data.rows.collect { |row| row && row[1] && row[1].value }
+      expect(next_column).to eq(['1:0', '1:1', '1:2', nil, '1:4', '1:5', '1:6', '1:7', '1:8', '1:9', '1:10'])
+    end
+
+    it 'should update cell indices if :up is specified' do
+      subject.delete_cell(1, 0, :up)
+      subject.sheet_data.rows.each_with_index { |row, r|
+        row&.cells&.each { |cell| expect(cell.row).to eq(r) if cell }
+      }
     end
 
     it 'should cause en error if an argument other than :left, :up, or nil is specified for shift' do

@@ -18,15 +18,7 @@ module RubyXL
         sheet_data.rows[row].insert_cell_shift_right(nil, col)
       when :down then
         add_row(sheet_data.size, :cells => Array.new(sheet_data.rows[row].size))
-        (sheet_data.size - 1).downto(row + 1) { |index|
-          old_row = sheet_data.rows[index - 1]
-          if old_row.nil? then
-            sheet_data.rows[index] = nil
-          else
-            new_row = sheet_data.rows[index] || add_row(index)
-            new_row.cells[col] = old_row.cells[col]
-          end
-        }
+        (sheet_data.size - 1).downto(row + 1) { |index| move_cell(index - 1, index, col) }
       else
         raise ArgumentError, "Invalid shift option: #{shift}"
       end
@@ -51,22 +43,26 @@ module RubyXL
       when :left then
         row.delete_cell_shift_left(column_index) if row
       when :up then
-        (row_index...(sheet_data.size - 1)).each { |index|
-          old_row = sheet_data.rows[index + 1]
-          if old_row.nil? then
-            sheet_data.rows[index] = nil
-          else
-            new_row = sheet_data.rows[index] || add_row(index)
-            c = new_row.cells[column_index] = old_row.cells[column_index]
-            c.row = (index + 1) if c.is_a?(Cell)
-          end
-        }
+        # There is nothing below the last row, so its cell ends up blank
+        row_index.upto(sheet_data.size - 1) { |index| move_cell(index + 1, index, column_index) }
       else
         raise ArgumentError, "Invalid shift option: #{shift}"
       end
 
       return old_cell
     end
+
+    # Replaces the cell at +row_to+ with the one at +row_from+ in the same column, keeping all other cells of both rows
+    def move_cell(row_from, row_to, column_index)
+      old_row = sheet_data.rows[row_from]
+      cell = old_row && old_row.cells[column_index]
+      new_row = sheet_data.rows[row_to]
+      return if new_row.nil? && cell.nil?
+
+      (new_row || add_row(row_to)).cells[column_index] = cell
+      cell.row = row_to if cell
+    end
+    private :move_cell
 
     # Inserts row at row_index, pushes down, copies style from the row above (that's what Excel 2013 does!)
     # NOTE: use of this method will break formulas which reference cells which are being "pushed down"
