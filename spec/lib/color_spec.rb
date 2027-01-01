@@ -18,4 +18,25 @@ describe RubyXL::Color do
       expect { RubyXL::Color.validate_color('1234567') }.to raise_error(ArgumentError)
     end
   end
+
+  describe '#get_rgb' do
+    let(:workbook) { RubyXL::Workbook.new }
+
+    it 'resolves an indexed color from the default palette' do
+      expect(RubyXL::Color.new(:indexed => 55).get_rgb(workbook)).to eq('00969696')
+    end
+
+    it 'uses the workbook palette when present and preserves the stored ARGB value' do
+      palette = RubyXL::IndexedColors.new
+      palette << RubyXL::Color.new(:rgb => 'FFabcdef')
+      workbook.stylesheet.colors = RubyXL::Colors.new(:indexed_colors => palette)
+
+      expect(RubyXL::Color.new(:indexed => 0).get_rgb(workbook)).to eq('FFabcdef')
+    end
+
+    it 'leaves the system foreground and background colors unresolved' do
+      expect(RubyXL::Color.new(:indexed => 64).get_rgb(workbook)).to be_nil
+      expect(RubyXL::Color.new(:indexed => 65).get_rgb(workbook)).to be_nil
+    end
+  end
 end

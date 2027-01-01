@@ -1,17 +1,35 @@
 module RubyXL
   module ColorConvenienceMethods
+    # ECMA-376, Part 1, 18.8.27: the palette is implicit unless customized.
+    DEFAULT_INDEXED_COLORS = %w[
+      00000000 00FFFFFF 00FF0000 0000FF00 000000FF 00FFFF00 00FF00FF 0000FFFF
+      00000000 00FFFFFF 00FF0000 0000FF00 000000FF 00FFFF00 00FF00FF 0000FFFF
+      00800000 00008000 00000080 00808000 00800080 00008080 00C0C0C0 00808080
+      009999FF 00993366 00FFFFCC 00CCFFFF 00660066 00FF8080 000066CC 00CCCCFF
+      00000080 00FF00FF 00FFFF00 0000FFFF 00800080 00800000 00008080 000000FF
+      0000CCFF 00CCFFFF 00CCFFCC 00FFFF99 0099CCFF 00FF99CC 00CC99FF 00FFCC99
+      003366FF 0033CCCC 0099CC00 00FFCC00 00FF9900 00FF6600 00666699 00969696
+      00003366 00339966 00003300 00333300 00993300 00993366 00333399 00333333
+    ].each(&:freeze).freeze
+
     def get_rgb(workbook)
       if rgb then
-        return rgb
+        rgb
       elsif theme then
-        theme_color = workbook.theme.get_theme_color(theme)
-        rgb_color = theme_color && theme_color.a_srgb_clr
-        color_value = rgb_color && rgb_color.val
-        return nil if color_value.nil?
-
-        RubyXL::RgbColor.parse(color_value).to_hls.apply_tint(tint).to_rgb.to_s
+        theme_rgb(workbook)
+      elsif indexed&.between?(0, 63) then
+        palette = workbook.stylesheet.colors&.indexed_colors
+        palette ? palette[indexed]&.rgb : DEFAULT_INDEXED_COLORS[indexed]
       end
     end
+
+    def theme_rgb(workbook)
+      color_value = workbook.theme.get_theme_color(theme)&.a_srgb_clr&.val
+      return nil if color_value.nil?
+
+      RubyXL::RgbColor.parse(color_value).to_hls.apply_tint(tint).to_rgb.to_s
+    end
+    private :theme_rgb
   end
 
   module ColorConvenienceClasses
